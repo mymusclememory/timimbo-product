@@ -53,7 +53,7 @@
     stage.parentNode.parentNode.classList.add('anim');
     banners.forEach(function (b, i) {
       apply(b, L.master);
-      b.style.left = (41.7 + i * 0.35) + '%'; b.style.top = (36.2 + i * 0.6) + '%';
+      b.style.left = (41.7 + i * 0.35) + '%'; b.style.top = (34.8 + i * 0.6) + '%';
     });
     void stage.offsetWidth;
     stage.classList.remove('hold');

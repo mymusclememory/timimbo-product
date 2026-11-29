@@ -5,8 +5,8 @@
 import os, json, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
-V = '20261130a'   # asset version tag for bf.css and bf.js (bump when either changes)
-SV = '20261130a'  # shared styles.css version (keep in step with the other pages)
+V = '20261130b'   # asset version tag for bf.css and bf.js (bump when either changes)
+SV = '20261130b'  # shared styles.css version (keep in step with the other pages)
 A = '../case-study/bannerfactory/'
 
 # Every size the app ships, with the app's own names.
@@ -16,57 +16,143 @@ SIZES = [('970x250', 'Billboard'), ('980x55', 'Panorama'), ('728x90', 'Leaderboa
          ('300x250', 'Medium rectangle'), ('250x250', 'Square'), ('200x200', 'Small square'),
          ('300x600', 'Half page'), ('160x600', 'Wide skyscraper'), ('120x600', 'Skyscraper')]
 
-# Step 3 illustration. Stage is 1000 x 500; each banner is drawn at 0.55 scale.
-# Element boxes are % of the banner: logo (left, top, width), head (left, top, width, font in cqw),
-# prod (left, top, height, centred?), badge (left, top, width), cta (left, top, width, font in cqw).
-SQUARE = dict(logo=(8, 8, 40), head=(8, 36, 52, 8.5, 'left'), prod=(62, 6, 88, 0), badge=(8, 72, 17), cta=(31, 75, 30, 4.2))
-LAYOUT = {
-    '970x250': dict(box=(0, 0, 534, 138), logo=(4, 10, 20), head=(4, 38, 46, 5.2, 'left'), prod=(57, 4, 92, 0), badge=(84, 58, 9), cta=(4, 70, 14, 2.1)),
-    '728x90': dict(box=(566, 0, 400, 50), logo=(3, 22, 15), head=(21, 26, 42, 3.6, 'left'), prod=(64, 4, 92, 0), badge=(75, 22, 6), cta=(84, 30, 13, 1.7)),
-    '320x50': dict(box=(566, 66, 176, 28), logo=(3, 22, 22), head=(28, 26, 46, 5.2, 'left'), prod=(80, 4, 92, 0), badge=None, cta=None),
-    '320x100': dict(box=(758, 66, 176, 55), logo=(4, 10, 28), head=(4, 46, 56, 6.4, 'left'), prod=(70, 4, 92, 0), badge=None, cta=None),
-    '300x600': dict(box=(0, 160, 165, 330), logo=(15, 4, 70), head=(8, 15, 84, 11, 'center'), prod=(50, 31, 43, 1), badge=(36, 76, 28), cta=(18, 88, 64, 6)),
-    '160x600': dict(box=(185, 160, 88, 330), logo=(10, 4, 80), head=(6, 15, 88, 13.5, 'center'), prod=(50, 31, 43, 1), badge=(30, 76, 40), cta=(12, 88, 76, 8)),
-    '300x250': dict(box=(293, 160, 165, 138), **SQUARE),
-    '336x280': dict(box=(478, 160, 185, 154), **SQUARE),
-    '250x250': dict(box=(683, 160, 138, 138), **SQUARE),
-    '200x200': dict(box=(841, 160, 110, 110), **SQUARE),
-}
-MASTER = dict(box=(417, 181, 165, 138), **SQUARE)
+# Step 3 illustration (stage 1000 x 520, banners at 0.55 scale): one banner fans out into ten sizes, laid out on a real pixel grid.
+# Every size has ONE margin m used on all four sides. Element boxes are computed in the banner's real
+# pixels, then written as % of the banner (and type as cqw), so the 0.55-scale drawing is exact.
+# Type is Jost 500, the closest Google font to the template's Futura.
+LOGO_AR, BADGE_AR, PROD_AR = 387.56 / 110.75, 144 / 77, 324 / 791
+HEAD_1, HEAD_2, CTA_W, LH = 6.97, 3.36, 4.62, 1.1   # measured Jost 500 widths in em: one line, two lines, "Shop Now"
 
-def pct(v): return f'{v}%'
-def el_style(kind, spec):
-    if spec is None: return 'opacity:0'
-    if kind == 'logo' or kind == 'badge':
-        l, t, w = spec; return f'left:{l}%;top:{t}%;width:{w}%'
-    if kind == 'head':
-        l, t, w, fs, al = spec; return f'left:{l}%;top:{t}%;width:{w}%;--fs:{fs};text-align:{al}'
-    if kind == 'prod':
-        l, t, h, c = spec; return f'left:{l}%;top:{t}%;height:{h}%;--tx:{-50 if c else 0}%'
-    if kind == 'cta':
-        l, t, w, fs = spec; return f'left:{l}%;top:{t}%;width:{w}%;--fs:{fs}'
+def r(v): return round(v, 2)
+def img(x, y, w, h): return dict(x=x, y=y, w=w, h=h)
+def logo_h(h): return dict(w=h * LOGO_AR, h=h)
+def badge_h(h): return dict(w=h * BADGE_AR, h=h)
+def prod_h(h): return dict(w=h * PROD_AR, h=h)
+def cta_h(h):
+    fs = h * 0.42
+    return dict(w=CTA_W * fs + 1.1 * h, h=h, fs=fs)
+# Jost 500 metrics (measured): with line-height 1.1 the letters' ink starts 0.115em below the line box top,
+# and one line of "Relax & Unwind" is 0.82em of ink (no descenders). Layout boxes for the headline are INK boxes,
+# so margins are measured to the letters, the way a designer measures them.
+INK_TOP, INK_1 = 0.115, 0.82
+def head(fs, lines, align='left'):
+    return dict(w=(HEAD_1 if lines == 1 else HEAD_2) * fs * 1.03, h=(INK_1 + LH * (lines - 1)) * fs, fs=fs, lines=lines, align=align)
+
+def wide_band(W, H):            # 970x250: text column left, product centred in the gap, badge right
+    m = round(H * 0.1)
+    lg, hd, ct = logo_h(H * 0.17), head(H * 0.18, 1), cta_h(H * 0.16)
+    pr, bd = prod_h(H - 2 * m), badge_h(H * 0.22)
+    lg.update(x=m, y=m); ct.update(x=m, y=H - m - ct['h'])
+    hd.update(x=m, y=(lg['y'] + lg['h'] + ct['y']) / 2 - hd['h'] / 2)
+    bd.update(x=W - m - bd['w'], y=(H - bd['h']) / 2)
+    left_edge = m + max(lg['w'], hd['w'], ct['w'])
+    pr.update(x=(left_edge + bd['x']) / 2 - pr['w'] / 2, y=m)
+    return dict(logo=lg, head=hd, prod=pr, badge=bd, cta=ct)
+
+def strip(W, H, badge=True, cta=True):   # 728x90, 320x50: one row, equal gaps between items, all centred vertically
+    m = round(H * 0.13)
+    lg, hd, pr = logo_h(H * 0.36 if H > 60 else H * 0.4), head(H * (0.3 if H > 60 else 0.32), 1), prod_h(H - 2 * m)
+    items = [lg, hd, pr]
+    bd = ct = None
+    if badge: bd = badge_h(H * 0.36); items.append(bd)
+    if cta: ct = cta_h(H * 0.38); items.append(ct)
+    gap = (W - 2 * m - sum(i['w'] for i in items)) / (len(items) - 1)
+    x = m
+    for i in items:
+        i.update(x=x, y=(H - i['h']) / 2); x += i['w'] + gap
+    return dict(logo=lg, head=hd, prod=pr, badge=bd, cta=ct)
+
+def mobile_large(W, H):          # 320x100: logo top-left, headline bottom-left, button, product right
+    m = round(H * 0.12)
+    lg, hd, pr, ct = logo_h(H * 0.26), head(H * 0.22, 1), prod_h(H - 2 * m), cta_h(H * 0.26)
+    lg.update(x=m, y=m); hd.update(x=m, y=H - m - hd['h'])
+    pr.update(x=W - m - pr['w'], y=m)
+    ct.update(x=pr['x'] - m - ct['w'], y=H - m - ct['h'])
+    return dict(logo=lg, head=hd, prod=pr, badge=None, cta=ct)
+
+def square(W, H):                # text column left, product full height right, badge + button along the bottom
+    m = round(min(W, H) * 0.08)
+    pr = prod_h(H - 2 * m); pr.update(x=W - m - pr['w'], y=m)
+    L = pr['x'] - m - m
+    lg = logo_h(H * 0.14)
+    if lg['w'] > L: lg = dict(w=L, h=L / LOGO_AR)
+    lg.update(x=m, y=m)
+    hd = head(min(H * 0.115, L / (HEAD_2 * 1.03)), 2)
+    ct, bd = cta_h(H * 0.12), badge_h(H * 0.11)
+    gap = round(m * 0.4)
+    ct.update(y=H - m - ct['h']); bd.update(y=H - m - (ct['h'] + bd['h']) / 2)
+    if bd['w'] + gap + ct['w'] <= L:
+        bd.update(x=m); ct.update(x=m + bd['w'] + gap)
+    else:
+        bd = None; ct.update(x=m)
+    top, bottom = lg['y'] + lg['h'], ct['y']
+    hd.update(x=m, y=(top + bottom) / 2 - hd['h'] / 2)
+    return dict(logo=lg, head=hd, prod=pr, badge=bd, cta=ct)
+
+def tall(W, H):                  # one centred column, equal gaps from top margin to bottom margin
+    m = round(W * 0.08)
+    C = W - 2 * m
+    lg = dict(w=C, h=C / LOGO_AR)   # logo and button span the inner width, so all four margins are equal
+    hd = head(min(W * (0.13 if W > 200 else 0.15), C / (HEAD_2 * 1.03)), 2, 'center')   # tall sizes stack the headline on two lines
+    pr, bd = prod_h(H * (0.38 if W > 200 else 0.42)), badge_h(H * (0.07 if W > 200 else 0.06))
+    ct = cta_h(H * (0.075 if W > 200 else 0.065)); ct['w'] = C
+    items = [lg, hd, pr, bd, ct]
+    gap = (H - 2 * m - sum(i['h'] for i in items)) / (len(items) - 1)
+    y = m
+    for i in items:
+        i.update(x=(W - i['w']) / 2, y=y); y += i['h'] + gap
+    return dict(logo=lg, head=hd, prod=pr, badge=bd, cta=ct)
+
+STAGE = {'970x250': (0, 0), '728x90': (566, 0), '320x50': (566, 66), '320x100': (758, 66),
+         '300x600': (0, 160), '160x600': (185, 160), '300x250': (293, 160), '336x280': (478, 160),
+         '250x250': (683, 160), '200x200': (841, 160)}
+def build(size):
+    W, H = map(int, size.split('x'))
+    if size == '970x250': spec = wide_band(W, H)
+    elif size == '728x90': spec = strip(W, H)
+    elif size == '320x50': spec = strip(W, H, badge=False, cta=False)
+    elif size == '320x100': spec = mobile_large(W, H)
+    elif H > W * 1.5: spec = tall(W, H)
+    else: spec = square(W, H)
+    x, y = STAGE[size]
+    spec['box'] = (x, y, W * 0.55, H * 0.55); spec['W'] = W; spec['H'] = H
+    return spec
+LAYOUT = {s: build(s) for s in STAGE}
+MASTER = dict(build('300x250')); MASTER['box'] = (417, 181, 165, 137.5)
+
+def el_style(kind, e, W, H):
+    if e is None: return 'opacity:0'
+    y, h = e['y'], e['h']
+    if kind == 'head': y, h = y - INK_TOP * e['fs'], LH * e['fs'] * e['lines']   # ink box back to the CSS line box
+    x = e['x'] - (0.02 * e['fs'] if kind == 'head' and e['align'] == 'left' else 0)   # Jost's R sits 0.02em in from its origin
+    st = f"left:{r(x / W * 100)}%;top:{r(y / H * 100)}%;width:{r(e['w'] / W * 100)}%;height:{r(h / H * 100)}%"
+    if kind == 'head': st += f";--fs:{r(e['fs'] / W * 100)};text-align:{e['align']}"
+    if kind == 'cta': st += f";--fs:{r(e['fs'] / W * 100)}"
+    return st + ';opacity:1'
 
 def box_style(b):
     x, y, w, h = b
-    return f'left:{x/10}%;top:{y/5}%;width:{w/10}%;height:{h/5}%'
+    return f'left:{r(x / 10)}%;top:{r(y / 5.2)}%;width:{r(w / 10)}%;height:{r(h / 5.2)}%'   # stage is 1000 x 520
 
 def mini(size, spec, i):
     w, h = size.split('x')
+    W, H = spec['W'], spec['H']
     return f'''<div class="fan-b" data-size="{size}" style="{box_style(spec['box'])};--i:{i}" role="img" aria-label="Illustration: the banner laid out at {w} by {h}">
-<img class="fe fe-logo" src="{A}logo-now-solutions-white.svg" alt="" style="{el_style('logo', spec['logo'])}">
-<p class="fe fe-head" style="{el_style('head', spec['head'])}">Relax &amp; Unwind</p>
-<img class="fe fe-prod" src="{A}product-nitezen.png" alt="" style="{el_style('prod', spec['prod'])}">
-<img class="fe fe-badge" src="{A}badge-0.png" alt="" style="{el_style('badge', spec['badge'])}">
-<span class="fe fe-cta" style="{el_style('cta', spec['cta'])}">Shop Now</span>
+<img class="fe fe-logo" src="{A}logo-now-solutions-white.svg" alt="" style="{el_style('logo', spec['logo'], W, H)}">
+<p class="fe fe-head" style="{el_style('head', spec['head'], W, H)}">Relax &amp; Unwind</p>
+<img class="fe fe-prod" src="{A}product-nitezen.png" alt="" style="{el_style('prod', spec['prod'], W, H)}">
+<img class="fe fe-badge" src="{A}badge-0.png" alt="" style="{el_style('badge', spec['badge'], W, H)}">
+<span class="fe fe-cta" style="{el_style('cta', spec['cta'], W, H)}">Shop Now</span>
 <span class="fan-lbl">{w}×{h}</span>
 </div>'''
 
 def layout_json():
     out = {}
     for size, spec in list(LAYOUT.items()) + [('master', MASTER)]:
+        W, H = spec['W'], spec['H']
         out[size] = {'box': box_style(spec['box'])}
         for k in ('logo', 'head', 'prod', 'badge', 'cta'):
-            out[size][k] = el_style(k, spec[k])
+            out[size][k] = el_style(k, spec[k], W, H)
     return json.dumps(out, separators=(',', ':'))
 
 GROUPS = [('Wide', ['970x250', '980x55', '728x90', '468x60', '414x125', '320x100', '320x50', '300x50']),
@@ -114,7 +200,7 @@ page = f'''<!doctype html>
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Jost:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css?v={SV}">
 <link rel="stylesheet" href="bf.css?v={V}">
 <script src="bf.js?v={V}" defer></script>

@@ -55,6 +55,12 @@ Pages:
   white logo from the app repo). The step 3 banners are an HTML
   illustration of the layout rules, labeled as such; real output is the
   board below it. bf.css/bf.js carry their own ?v (V in bf_page.py).
+  The step 3 banners are laid out on a real pixel grid (Tim, Nov 2026):
+  one margin per size on all four sides, positions computed in the
+  banner's own pixels by wide_band / strip / mobile_large / square / tall
+  in bf_page.py, headlines placed by their letter ink (Jost metrics), and
+  type in Jost 500, the closest Google font to the template's Futura.
+  Jost is loaded on this page only and used only inside those banners.
 - site/now-creative-guide/: NOW Amazon Creative Guide, an interactive
   rebuild of Tim's Figma design system. Its own light theme in Nunito
   (guide.css), its own script (guide.js) and the logo and icon SVGs

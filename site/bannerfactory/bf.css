@@ -77,14 +77,14 @@
 @keyframes ty-blink{50%{opacity:0}}
 
 /* Step 3: one banner fans out into every size */
-.fan-stage{position:relative;width:100%;aspect-ratio:1000/500;margin:8px 0 0}
-.fan-b{position:absolute;border-radius:4px;overflow:hidden;background:linear-gradient(135deg,#B314B3,#573772);box-shadow:0 10px 24px -12px rgba(23,18,43,.45);container-type:size;transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),width .9s cubic-bezier(.2,.8,.2,1),height .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 70ms)}
+.fan-stage{position:relative;width:100%;aspect-ratio:1000/520;margin:8px 0 0}
+.fan-b{position:absolute;border-radius:4px;overflow:visible;background:linear-gradient(135deg,#B314B3,#573772);box-shadow:0 10px 24px -12px rgba(23,18,43,.45);container-type:size;transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),width .9s cubic-bezier(.2,.8,.2,1),height .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 70ms)}
 .fe{position:absolute;margin:0;transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),width .9s cubic-bezier(.2,.8,.2,1),height .9s cubic-bezier(.2,.8,.2,1),opacity .5s,--fs .9s;transition-delay:calc(var(--i) * 70ms + 120ms)}
-.fe-logo,.fe-badge{height:auto}
-.fe-head{color:#fff;font:500 calc(var(--fs) * 1cqw)/1.15 Inter,sans-serif;letter-spacing:-.01em}
-.fe-prod{width:auto;transform:translateX(var(--tx,0));filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
-.fe-cta{display:block;text-align:center;background:#fff;color:#711471;border-radius:999px;font:600 calc(var(--fs) * 1cqw)/1 Inter,sans-serif;padding:.55em 0;white-space:nowrap}
-.fan-lbl{position:absolute;right:4px;bottom:3px;font:600 9px Inter,sans-serif;color:rgba(255,255,255,.85);background:rgba(23,18,43,.45);border-radius:4px;padding:1px 4px;opacity:1;transition:opacity .4s calc(var(--i) * 70ms + 700ms)}
+.fe-logo,.fe-badge,.fe-prod{object-fit:contain}
+.fe-head{color:#fff;font:500 calc(var(--fs) * 1cqw)/1.1 Jost,Inter,sans-serif;letter-spacing:0}
+.fe-prod{filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.fe-cta{display:flex;align-items:center;justify-content:center;background:#fff;color:#711471;border-radius:999px;font:500 calc(var(--fs) * 1cqw)/1 Jost,Inter,sans-serif;padding:0;white-space:nowrap}
+.fan-lbl{position:absolute;left:0;top:calc(100% + 5px);font:600 10px/1 Inter,sans-serif;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums;opacity:1;transition:opacity .4s calc(var(--i) * 70ms + 700ms)}
 .anim .fan-lbl{opacity:0}
 .anim.play .fan-lbl{opacity:1}
 .fan-stage.hold .fan-b,.fan-stage.hold .fe{transition:none!important}
