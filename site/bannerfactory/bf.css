@@ -128,8 +128,8 @@
 
 /* Real output (the niteZen boards, restyled for the light page) */
 .bv-out{padding:clamp(64px,8vw,104px) 0;background:var(--bg2)}
-.bfv .ads-board{background:#fff}
-.bfv .ads-cap,.bfv .ads-bghead .p{color:var(--muted)}
+.bfv .smp-board{background:#fff}
+.bfv .smp-cap,.bfv .smp-bghead .p{color:var(--muted)}
 
 /* Under the hood */
 .bv-uth{padding:56px 0}
