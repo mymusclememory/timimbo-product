@@ -1,0 +1,161 @@
+/* BannerFactory case study: a light, visual page (Tim, Nov 2026).
+   White canvas, accent #340D8D, Inter. The site's dark nav and footer stay as they are.
+   Shared components inside <main> pick up the light tokens below. */
+@property --fs{syntax:'<number>';inherits:false;initial-value:6}
+
+.bfv main{
+  --bg:#FFFFFF;--bg2:#F7F6FB;--surface:#F5F3FA;--raised:#ECE8F5;--line:#E2DDEE;
+  --text:#17122B;--muted:#4E4766;--faint:#6B6484;--accent:#340D8D;
+  background:var(--bg);color:var(--text)
+}
+.bfv main .eb{color:var(--accent)}
+.bfv main a:not(.btn){color:var(--accent)}
+.bfv main .btn{background:var(--accent);color:#fff}
+.bfv main .next .big{color:var(--text)}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.bv-eb{font:600 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.bv-h2{font:800 clamp(30px,4.2vw,48px)/1.05 Inter,sans-serif;letter-spacing:-.035em;margin:0 0 40px;color:var(--text)}
+.bv-h3{font:700 18px/1.3 Inter,sans-serif;letter-spacing:-.01em;margin:0 0 18px;color:var(--text)}
+.bv-p{font:400 16px/1.6 Inter,sans-serif;color:var(--muted);margin:0;max-width:68ch}
+
+/* Hero */
+.bv-hero{padding:clamp(56px,8vw,104px) 0 0;text-align:center;background:radial-gradient(120% 70% at 50% 0%,#F1ECFB 0%,#FFFFFF 62%)}
+.bv-hero h1{font:800 clamp(48px,9vw,112px)/.95 Inter,sans-serif;letter-spacing:-.05em;margin:0 0 16px;color:var(--text)}
+.bv-sub{font:500 clamp(19px,2.4vw,26px)/1.35 Inter,sans-serif;color:var(--muted);margin:0 0 clamp(36px,5vw,56px)}
+.bv-browser{margin:0 auto;max-width:1120px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 40px 80px -30px rgba(52,13,141,.35),0 12px 28px -12px rgba(23,18,43,.18);transform:translateY(0)}
+.bv-chrome{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:#F3F1F8;border-bottom:1px solid var(--line)}
+.bv-chrome i{width:11px;height:11px;border-radius:50%;background:#D9D4E6}
+.bv-chrome span{margin:0 auto;font:500 12px Inter,sans-serif;color:var(--faint);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 40px;transform:translateX(-20px)}
+.bv-browser img{display:block;width:100%;height:auto}
+
+/* Problem, solution, result */
+.bv-psr{padding:clamp(64px,8vw,96px) 0}
+.bv-psr .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bv-psr-i{border-top:3px solid var(--accent);padding-top:18px}
+.bv-psr-i:nth-child(1){border-color:#C9C2DC}
+.bv-k{font:700 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+.bv-psr-i p:not(.bv-k){font:600 clamp(18px,1.8vw,21px)/1.4 Inter,sans-serif;letter-spacing:-.01em;margin:0;color:var(--text)}
+@media (max-width:760px){.bv-psr .wrap{grid-template-columns:1fr;gap:28px}}
+
+/* How it works */
+.bv-how{padding:clamp(64px,8vw,104px) 0;background:var(--bg2)}
+.bv-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.bv-step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:24px;min-width:0}
+.bv-step-wide{grid-column:1/-1}
+.bv-step-t h3{font:700 22px/1.2 Inter,sans-serif;letter-spacing:-.02em;margin:10px 0 6px;color:var(--text)}
+.bv-step-t p{font:400 16px/1.5 Inter,sans-serif;color:var(--muted);margin:0}
+.bv-n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font:700 15px Inter,sans-serif}
+.bv-step-v{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.bv-note{font:400 13px/1.5 Inter,sans-serif;color:var(--faint);margin:14px 0 0;text-align:center}
+@media (max-width:860px){.bv-steps{grid-template-columns:1fr}.bv-step{padding:22px}}
+@media (max-width:480px){.ty-in{font-size:15px;padding:10px 14px}}
+
+/* Step 1: upload */
+.up-zone{position:relative;height:260px;border:2px dashed #C9C2DC;border-radius:16px;background:#FBFAFE;overflow:hidden;transition:border-color .3s,background .3s}
+.up-hint{position:absolute;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 14px Inter,sans-serif;color:var(--faint);transition:opacity .3s}
+.up-prod{position:absolute;left:50%;top:22px;height:190px;width:auto;transform:translateX(-50%);filter:drop-shadow(0 14px 18px rgba(23,18,43,.25))}
+.up-chip{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;white-space:nowrap;align-items:center;gap:6px;font:600 12px Inter,sans-serif;color:#fff;background:var(--accent);border-radius:999px;padding:6px 12px}
+.up-hint{opacity:0}
+/* animated states (bf.js adds .anim, then .play when the step scrolls into view) */
+.anim .up-prod{transform:translate(-50%,-260px) rotate(-8deg);opacity:0}
+.anim .up-chip{opacity:0;transform:translate(-50%,8px)}
+.anim .up-hint{opacity:1}
+.anim.play .up-zone{border-color:var(--accent);background:#F4F0FC}
+.anim.play .up-prod{transform:translate(-50%,0) rotate(0);opacity:1;transition:transform .9s cubic-bezier(.2,.9,.25,1.15) .35s,opacity .3s .35s}
+.anim.play .up-hint{opacity:0;transition:opacity .2s .35s}
+.anim.play .up-chip{opacity:1;transform:translate(-50%,0);transition:opacity .3s 1.25s,transform .3s 1.25s}
+
+/* Step 2: typing */
+.ty-form{display:grid;gap:16px;padding:8px 0}
+.ty-f{display:grid;gap:6px}
+.ty-l{font:600 13px Inter,sans-serif;color:var(--faint)}
+.ty-in{display:flex;align-items:center;min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:0 16px;font:500 18px Inter,sans-serif;color:var(--text);transition:border-color .2s,box-shadow .2s}
+.ty-in.on{border-color:var(--accent);box-shadow:0 0 0 4px rgba(52,13,141,.12)}
+.ty-caret{display:inline-block;width:2px;height:22px;background:var(--accent);margin-left:2px;opacity:0}
+.ty-in.on .ty-caret{opacity:1;animation:ty-blink 1s steps(1) infinite}
+@keyframes ty-blink{50%{opacity:0}}
+
+/* Step 3: one banner fans out into every size */
+.fan-stage{position:relative;width:100%;aspect-ratio:1000/500;margin:8px 0 0}
+.fan-b{position:absolute;border-radius:4px;overflow:hidden;background:linear-gradient(135deg,#B314B3,#573772);box-shadow:0 10px 24px -12px rgba(23,18,43,.45);container-type:size;transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),width .9s cubic-bezier(.2,.8,.2,1),height .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 70ms)}
+.fe{position:absolute;margin:0;transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),width .9s cubic-bezier(.2,.8,.2,1),height .9s cubic-bezier(.2,.8,.2,1),opacity .5s,--fs .9s;transition-delay:calc(var(--i) * 70ms + 120ms)}
+.fe-logo,.fe-badge{height:auto}
+.fe-head{color:#fff;font:500 calc(var(--fs) * 1cqw)/1.15 Inter,sans-serif;letter-spacing:-.01em}
+.fe-prod{width:auto;transform:translateX(var(--tx,0));filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.fe-cta{display:block;text-align:center;background:#fff;color:#711471;border-radius:999px;font:600 calc(var(--fs) * 1cqw)/1 Inter,sans-serif;padding:.55em 0;white-space:nowrap}
+.fan-lbl{position:absolute;right:4px;bottom:3px;font:600 9px Inter,sans-serif;color:rgba(255,255,255,.85);background:rgba(23,18,43,.45);border-radius:4px;padding:1px 4px;opacity:1;transition:opacity .4s calc(var(--i) * 70ms + 700ms)}
+.anim .fan-lbl{opacity:0}
+.anim.play .fan-lbl{opacity:1}
+.fan-stage.hold .fan-b,.fan-stage.hold .fe{transition:none!important}
+@media (max-width:640px){.fan-lbl{display:none}}
+
+/* By the numbers */
+.bv-data{padding:clamp(64px,8vw,104px) 0}
+.bv-stats{list-style:none;margin:0 0 48px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bv-stat{position:relative;background:var(--surface);border-radius:18px;padding:26px 24px}
+.bv-num{font:800 clamp(44px,5.5vw,64px)/1 Inter,sans-serif;letter-spacing:-.04em;color:var(--accent);margin:0 0 10px;font-variant-numeric:tabular-nums}
+.bv-num small{font-size:.42em;letter-spacing:-.01em;font-weight:700}
+.bv-lab{font:500 15px/1.4 Inter,sans-serif;color:var(--muted);margin:0}
+@media (max-width:900px){.bv-stats{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.bv-stats{grid-template-columns:1fr}}
+
+.bv-ba{margin:0 0 56px;padding:28px;border:1px solid var(--line);border-radius:18px}
+.bv-ba-t{font:700 18px Inter,sans-serif;margin:0 0 20px;color:var(--text)}
+.bv-bar-row{display:grid;grid-template-columns:130px minmax(0,1fr) 72px;align-items:center;gap:14px;margin-top:14px}
+.bv-bar-k{font:600 15px Inter,sans-serif;color:var(--text)}
+.bv-bar{height:22px;border-radius:999px;background:var(--surface);overflow:hidden}
+.bv-fill{display:block;height:100%;width:var(--w);border-radius:999px;transition:width 1.3s cubic-bezier(.2,.8,.2,1) .2s}
+.bv-fill.is-manual{background:#B9B2CC}
+.bv-fill.is-bf{background:var(--accent);min-width:22px}
+.anim .bv-fill{width:0}
+.anim.play .bv-fill{width:var(--w)}
+.bv-bar-v{font:700 15px Inter,sans-serif;color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.bv-bar-row{grid-template-columns:1fr auto;gap:6px 10px}.bv-bar{grid-column:1/-1;grid-row:2}.bv-ba{padding:22px}}
+
+.sz-grp+.sz-grp{margin-top:32px}
+.sz-g{font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 14px}
+.sz-g span{color:var(--accent)}
+.bv-sz{list-style:none;margin:0;padding:4px 0 12px;display:flex;flex-wrap:wrap;gap:28px 24px;align-items:flex-end}
+.sz{display:flex;flex-direction:column;gap:8px;flex:none}
+.sz-box{display:block;border:1.5px solid var(--accent);border-radius:3px;background:rgba(52,13,141,.04)}
+.sz-t{font:500 12px/1.35 Inter,sans-serif;color:var(--muted);max-width:140px}
+.sz-t b{display:block;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+@media (max-width:700px){
+  .bv-sz{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;margin:0 calc(var(--gut) * -1);padding:4px var(--gut) 16px}
+  .sz{scroll-snap-align:start}
+}
+
+/* Real output (the niteZen boards, restyled for the light page) */
+.bv-out{padding:clamp(64px,8vw,104px) 0;background:var(--bg2)}
+.bfv .ads-board{background:#fff}
+.bfv .ads-cap,.bfv .ads-bghead .p{color:var(--muted)}
+
+/* Under the hood */
+.bv-uth{padding:56px 0}
+.bv-det{border:1px solid var(--line);border-radius:18px;background:#fff}
+.bv-det summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:18px 24px;font:700 18px Inter,sans-serif;color:var(--text)}
+.bv-det summary::-webkit-details-marker{display:none}
+.bv-det summary svg{transition:transform .2s;color:var(--accent);flex:none}
+.bv-det[open] summary svg{transform:rotate(180deg)}
+.bv-det summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:18px}
+.bv-det-in{padding:4px 24px 28px;display:grid;gap:28px}
+.bv-dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0}
+.bv-dl dt{font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 6px}
+.bv-dl dd{margin:0;font:500 15px/1.45 Inter,sans-serif;color:var(--text)}
+@media (max-width:760px){.bv-dl{grid-template-columns:1fr 1fr}}
+.bv-det-in .bv-h3{margin:0 0 10px}
+.bv-loop{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;counter-reset:lp}
+.bv-loop li{counter-increment:lp;font:500 14px Inter,sans-serif;color:var(--text);background:var(--surface);border-radius:999px;padding:9px 14px}
+.bv-loop li::before{content:counter(lp) "  ";font-weight:700;color:var(--accent)}
+.bv-q{margin:0;padding:18px 20px;border-left:3px solid var(--accent);background:var(--bg2);border-radius:0 12px 12px 0}
+.bv-q p{font:400 15px/1.6 Inter,sans-serif;color:var(--text);margin:0 0 8px}
+.bv-q cite{font:600 12px Inter,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+
+.bfv main .sec.end{border-top:1px solid var(--line)}
+
+/* Reduced motion: final frames, no movement */
+@media (prefers-reduced-motion:reduce){
+  .fan-b,.fe,.bv-fill,.up-prod,.up-chip,.up-hint,.fan-lbl,.bv-det summary svg{transition:none!important}
+  .ty-in.on .ty-caret{animation:none;opacity:0}
+}

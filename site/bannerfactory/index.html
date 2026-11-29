@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BannerFactory case study | Tim Imbordino, TIMIMBO</title>
-<meta name="description" content="BannerFactory: one upload in, 16 standard display banner sizes out, each checked for legibility. Designed by Tim Imbordino and built by Claude Code from his specs.">
+<meta name="description" content="BannerFactory: one upload in, 16 standard display banner sizes out, each laid out by rule. Designed by Tim Imbordino and built by Claude Code from his specs.">
 <meta name="theme-color" content="#0D1015">
 <link rel="canonical" href="https://design.timimbo.com/bannerfactory/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TIMIMBO">
 <meta property="og:url" content="https://design.timimbo.com/bannerfactory/">
 <meta property="og:title" content="BannerFactory case study | TIMIMBO">
-<meta property="og:description" content="One upload in, a full set of on-brand display banners out. Design system rules, encoded as software.">
+<meta property="og:description" content="One upload in, every ad size out. Design system rules, encoded as software.">
 <meta property="og:image" content="https://design.timimbo.com/images/og-bannerfactory.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="BannerFactory case study: the editor showing a full set of sample banners">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BannerFactory case study | TIMIMBO">
-<meta name="twitter:description" content="One upload in, a full set of on-brand display banners out. Design system rules, encoded as software.">
+<meta name="twitter:description" content="One upload in, every ad size out. Design system rules, encoded as software.">
 <meta name="twitter:image" content="https://design.timimbo.com/images/og-bannerfactory.jpg">
 <meta name="twitter:image:alt" content="BannerFactory case study: the editor showing a full set of sample banners">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -27,10 +27,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20261127a">
-<script src="../motion.js?v=20261127a" defer></script>
+<link rel="stylesheet" href="../styles.css?v=20261129a">
+<link rel="stylesheet" href="bf.css?v=20261129b">
+<script src="bf.js?v=20261129b" defer></script>
 </head>
-<body class="ui-inter bf">
+<body class="ui-inter bf bfv">
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Main"><div class="wrap">
@@ -44,71 +45,192 @@
 </div></nav>
 
 <main id="main">
-<header class="top wrap">
-<p class="eb">Case study 02 · Product design + AI</p>
-<h1 class="hero">BannerFactory</h1>
-<p class="lede">One upload in, a full set of on-brand display banners out. A web app I designed and built to take the repetitive resizing work off a CPG creative team.</p>
-<div class="meta">
-<div><div class="k">Role</div><div class="v">Product designer, product owner</div></div>
-<div><div class="k">Output</div><div class="v">16 standard ad sizes per upload</div></div>
-<div><div class="k">Stack</div><div class="v">Next.js, TypeScript, Tailwind, Konva</div></div>
-<div><div class="k">Built with</div><div class="v">Claude Code, from my specs</div></div>
+
+<header class="bv-hero">
+<div class="wrap">
+<p class="bv-eb">Case study 02 · Product design + AI</p>
+<h1>BannerFactory</h1>
+<p class="bv-sub">One upload in. Every ad size out.</p>
+</div>
+<div class="wrap">
+<figure class="bv-browser">
+<div class="bv-chrome" aria-hidden="true"><i></i><i></i><i></i><span>BannerFactory</span></div>
+<img src="../case-study/bannerfactory/hero-editor-1200.jpg" srcset="../case-study/bannerfactory/hero-editor-800.jpg 800w, ../case-study/bannerfactory/hero-editor-1200.jpg 1200w, ../case-study/bannerfactory/hero-editor.jpg 2000w" sizes="(max-width:1200px) 92vw, 1120px" width="2000" height="1250" alt="The BannerFactory editor: the headline Relax and Unwind typed once on the left, and the niteZen banner already laid out in every size on the right">
+</figure>
 </div>
 </header>
 
-<div class="wrap lead-shots">
-<figure class="fig">
-<div class="frame"><img src="../images/bf-editor.jpg" srcset="../images/bf-editor-800.jpg 800w, ../images/bf-editor-1200.jpg 1200w, ../images/bf-editor.jpg 2000w" sizes="(max-width:1200px) 92vw, 1120px" width="2000" height="1250" alt="BannerFactory editor: the layer panel on the left and the full set of Field and Co. sample banners laid out by size group"></div>
-<figcaption class="cap">The editor. Layers on the left, every size on one canvas. The app's working name, OnSpec, appears in the corner.</figcaption>
-</figure>
-</div>
-
-<section class="sec"><div class="wrap g2">
-<div>
-<p class="eb">The problem</p>
-<h2 class="h2">Every campaign meant rebuilding the same banner fifteen times.</h2>
-<p class="p">Display campaigns need a banner for every placement, from a skinny 320×50 mobile strip to a 970×250 billboard. Designers were hand-resizing each one, re-checking logos, badges and legal copy every time. Skilled people, spending hours on production instead of ideas.</p>
-</div>
-<div>
-<p class="eb">My approach</p>
-<h2 class="h2">Turn the design system into software.</h2>
-<p class="p">I'd already built a multi-size banner design system in Figma. BannerFactory encodes those layout rules in code, so the system makes the decisions a designer used to make by hand: where the product sits, how the headline scales, where the badge goes.</p>
-</div>
+<section class="bv-psr" aria-label="Problem, solution and result"><div class="wrap">
+<div class="bv-psr-i"><p class="bv-k">Problem</p><p>Every campaign meant rebuilding the same banner fifteen times, by hand.</p></div>
+<div class="bv-psr-i"><p class="bv-k">Solution</p><p>I turned my Figma banner system into software that lays out every size by rule.</p></div>
+<div class="bv-psr-i"><p class="bv-k">Result</p><p>Production went from a two-week turnaround to one business day.</p></div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-<div class="intro">
-<p class="eb">How it works</p>
-<h2 class="h2">Three steps from assets to export.</h2>
+<section class="bv-how" aria-labelledby="how-h"><div class="wrap">
+<p class="bv-eb">How it works</p>
+<h2 id="how-h" class="bv-h2">Three steps, every size.</h2>
+
+<ol class="bv-steps">
+<li class="bv-step" data-step="upload">
+<div class="bv-step-t"><span class="bv-n" aria-hidden="true">1</span><h3><span class="vh">Step 1: </span>Upload the assets</h3><p>Drop in the product shot, logo and badges once.</p></div>
+<div class="bv-step-v">
+<div class="up-zone" role="img" aria-label="Animation: the niteZen product image drops into the upload area and is accepted">
+<img class="up-prod" src="../case-study/bannerfactory/product-nitezen.png" alt="">
+<span class="up-hint"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Drop product image</span>
+<span class="up-chip"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>nitezen-product.png</span>
 </div>
-<div class="g3">
-<div class="card"><div class="step">1</div><h3 class="ct">Upload once</h3><p class="cp">Product image, logo, headline, and certification badges like Non-GMO or Informed Sport, plus a brand category.</p></div>
-<div class="card"><div class="step">2</div><h3 class="ct">Auto-layout every size</h3><p class="cp">A canvas layout engine places each element per size using rules from the design system. Preview everything at once and fine-tune any one.</p></div>
-<div class="card"><div class="step">3</div><h3 class="ct">Batch export</h3><p class="cp">Download the full set as one ZIP, named and sized for upload to Amazon DSP or any other ad platform.</p></div>
 </div>
-<figure class="fig mt">
-<div class="frame">
-<img src="../images/bf-checks.jpg" srcset="../images/bf-checks-800.jpg 800w, ../images/bf-checks-1200.jpg 1200w, ../images/bf-checks.jpg 2000w" sizes="(max-width:1200px) 92vw, 1120px" width="2000" height="1250" alt="List view of all 16 sizes grouped into leaderboards and mobile. A warning says the headline shrank on 2 sizes, and each row shows No issues or an issue count" loading="lazy">
-<span class="hot r" style="--t:1%;--l:58.4%;--w:8.6%;--h:4%" aria-hidden="true"><span class="pin">1</span></span>
-<span class="hot" style="--t:20.6%;--l:28.2%;--w:17.8%;--h:3.2%" aria-hidden="true"><span class="pin">2</span></span>
-<span class="hot" style="--t:67.6%;--l:86.6%;--w:6.4%;--h:27%" aria-hidden="true"><span class="pin">3</span></span>
+</li>
+<li class="bv-step" data-step="type">
+<div class="bv-step-t"><span class="bv-n" aria-hidden="true">2</span><h3><span class="vh">Step 2: </span>Type the message</h3><p>Write the headline and tagline in one place.</p></div>
+<div class="bv-step-v">
+<div class="ty-form" role="img" aria-label="Animation: the headline Relax and Unwind and the tagline Body cream with melatonin and lavender type into two input fields">
+<div class="ty-f"><span class="ty-l">Headline</span><span class="ty-in"><span class="ty-txt" data-text="Relax &amp; Unwind">Relax &amp; Unwind</span><i class="ty-caret"></i></span></div>
+<div class="ty-f"><span class="ty-l">Tagline</span><span class="ty-in"><span class="ty-txt" data-text="Body cream with melatonin &amp; lavender">Body cream with melatonin &amp; lavender</span><i class="ty-caret"></i></span></div>
 </div>
-<figcaption>
-<ol class="notes cols">
-<li data-n="1"><span><strong>All 16 sizes</strong> from one upload, Amazon DSP and IAB standard.</span></li>
-<li data-n="2"><span><strong>Legibility check.</strong> The headline had to shrink on 2 sizes, so the group gets a warning.</span></li>
-<li data-n="3"><span><strong>Status for every size.</strong> No issues, or a count to fix, before anything is exported.</span></li>
+</div>
+</li>
+<li class="bv-step bv-step-wide" data-step="fan">
+<div class="bv-step-t"><span class="bv-n" aria-hidden="true">3</span><h3><span class="vh">Step 3: </span>Every size, laid out</h3><p>Product, headline, logo and badge move into place in each size.</p></div>
+<div class="bv-step-v">
+<div class="fan-stage" data-layout='{"970x250":{"box":"left:0.0%;top:0.0%;width:53.4%;height:27.6%","logo":"left:4%;top:10%;width:20%","head":"left:4%;top:38%;width:46%;--fs:5.2;text-align:left","prod":"left:57%;top:4%;height:92%;--tx:0%","badge":"left:84%;top:58%;width:9%","cta":"left:4%;top:70%;width:14%;--fs:2.1"},"728x90":{"box":"left:56.6%;top:0.0%;width:40.0%;height:10.0%","logo":"left:3%;top:22%;width:15%","head":"left:21%;top:26%;width:42%;--fs:3.6;text-align:left","prod":"left:64%;top:4%;height:92%;--tx:0%","badge":"left:75%;top:22%;width:6%","cta":"left:84%;top:30%;width:13%;--fs:1.7"},"320x50":{"box":"left:56.6%;top:13.2%;width:17.6%;height:5.6%","logo":"left:3%;top:22%;width:22%","head":"left:28%;top:26%;width:46%;--fs:5.2;text-align:left","prod":"left:80%;top:4%;height:92%;--tx:0%","badge":"opacity:0","cta":"opacity:0"},"320x100":{"box":"left:75.8%;top:13.2%;width:17.6%;height:11.0%","logo":"left:4%;top:10%;width:28%","head":"left:4%;top:46%;width:56%;--fs:6.4;text-align:left","prod":"left:70%;top:4%;height:92%;--tx:0%","badge":"opacity:0","cta":"opacity:0"},"300x600":{"box":"left:0.0%;top:32.0%;width:16.5%;height:66.0%","logo":"left:15%;top:4%;width:70%","head":"left:8%;top:15%;width:84%;--fs:11;text-align:center","prod":"left:50%;top:31%;height:43%;--tx:-50%","badge":"left:36%;top:76%;width:28%","cta":"left:18%;top:88%;width:64%;--fs:6"},"160x600":{"box":"left:18.5%;top:32.0%;width:8.8%;height:66.0%","logo":"left:10%;top:4%;width:80%","head":"left:6%;top:15%;width:88%;--fs:13.5;text-align:center","prod":"left:50%;top:31%;height:43%;--tx:-50%","badge":"left:30%;top:76%;width:40%","cta":"left:12%;top:88%;width:76%;--fs:8"},"300x250":{"box":"left:29.3%;top:32.0%;width:16.5%;height:27.6%","logo":"left:8%;top:8%;width:40%","head":"left:8%;top:36%;width:52%;--fs:8.5;text-align:left","prod":"left:62%;top:6%;height:88%;--tx:0%","badge":"left:8%;top:72%;width:17%","cta":"left:31%;top:75%;width:30%;--fs:4.2"},"336x280":{"box":"left:47.8%;top:32.0%;width:18.5%;height:30.8%","logo":"left:8%;top:8%;width:40%","head":"left:8%;top:36%;width:52%;--fs:8.5;text-align:left","prod":"left:62%;top:6%;height:88%;--tx:0%","badge":"left:8%;top:72%;width:17%","cta":"left:31%;top:75%;width:30%;--fs:4.2"},"250x250":{"box":"left:68.3%;top:32.0%;width:13.8%;height:27.6%","logo":"left:8%;top:8%;width:40%","head":"left:8%;top:36%;width:52%;--fs:8.5;text-align:left","prod":"left:62%;top:6%;height:88%;--tx:0%","badge":"left:8%;top:72%;width:17%","cta":"left:31%;top:75%;width:30%;--fs:4.2"},"200x200":{"box":"left:84.1%;top:32.0%;width:11.0%;height:22.0%","logo":"left:8%;top:8%;width:40%","head":"left:8%;top:36%;width:52%;--fs:8.5;text-align:left","prod":"left:62%;top:6%;height:88%;--tx:0%","badge":"left:8%;top:72%;width:17%","cta":"left:31%;top:75%;width:30%;--fs:4.2"},"master":{"box":"left:41.7%;top:36.2%;width:16.5%;height:27.6%","logo":"left:8%;top:8%;width:40%","head":"left:8%;top:36%;width:52%;--fs:8.5;text-align:left","prod":"left:62%;top:6%;height:88%;--tx:0%","badge":"left:8%;top:72%;width:17%","cta":"left:31%;top:75%;width:30%;--fs:4.2"}}'>
+<div class="fan-b" data-size="970x250" style="left:0.0%;top:0.0%;width:53.4%;height:27.6%;--i:0" role="img" aria-label="Illustration: the banner laid out at 970 by 250">
+<img class="fe fe-logo" src="../case-study/bannerfactory/logo-now-solutions-white.svg" alt="" style="left:4%;top:10%;width:20%">
+<p class="fe fe-head" style="left:4%;top:38%;width:46%;--fs:5.2;text-align:left">Relax &amp; Unwind</p>
+<img class="fe fe-prod" src="../case-study/bannerfactory/product-nitezen.png" alt="" style="left:57%;top:4%;height:92%;--tx:0%">
+<img class="fe fe-badge" src="../case-study/bannerfactory/badge-0.png" alt="" style="left:84%;top:58%;width:9%">
+<span class="fe fe-cta" style="left:4%;top:70%;width:14%;--fs:2.1">Shop Now</span>
+<span class="fan-lbl">970×250</span>
+</div>
+<div class="fan-b" data-size="728x90" style="left:56.6%;top:0.0%;width:40.0%;height:10.0%;--i:1" role="img" aria-label="Illustration: the banner laid out at 728 by 90">
+<img class="fe fe-logo" src="../case-study/bannerfactory/logo-now-solutions-white.svg" alt="" style="left:3%;top:22%;width:15%">
+<p class="fe fe-head" style="left:21%;top:26%;width:42%;--fs:3.6;text-align:left">Relax &amp; Unwind</p>
+<img class="fe fe-prod" src="../case-study/bannerfactory/product-nitezen.png" alt="" style="left:64%;top:4%;height:92%;--tx:0%">
+<img class="fe fe-badge" src="../case-study/bannerfactory/badge-0.png" alt="" style="left:75%;top:22%;width:6%">
+<span class="fe fe-cta" style="left:84%;top:30%;width:13%;--fs:1.7">Shop Now</span>
+<span class="fan-lbl">728×90</span>
+</div>
+<div class="fan-b" data-size="320x50" style="left:56.6%;top:13.2%;width:17.6%;height:5.6%;--i:2" role="img" aria-label="Illustration: the banner laid out at 320 by 50">
+<img class="fe fe-logo" src="../case-study/bannerfactory/logo-now-solutions-white.svg" alt="" style="left:3%;top:22%;width:22%">
+<p class="fe fe-head" style="left:28%;top:26%;width:46%;--fs:5.2;text-align:left">Relax &amp; Unwind</p>
+<img class="fe fe-prod" src="../case-study/bannerfactory/product-nitezen.png" alt="" style="left:80%;top:4%;height:92%;--tx:0%">
+<img class="fe fe-badge" src="../case-study/bannerfactory/badge-0.png" alt="" style="opacity:0">
+<span class="fe fe-cta" style="opacity:0">Shop Now</span>
+<span class="fan-lbl">320×50</span>
+</div>
+<div class="fan-b" data-size="320x100" style="left:75.8%;top:13.2%;width:17.6%;height:11.0%;--i:3" role="img" aria-label="Illustration: the banner laid out at 320 by 100">
+<img class="fe fe-logo" src="../case-study/bannerfactory/logo-now-solutions-white.svg" alt="" style="left:4%;top:10%;width:28%">
+<p class="fe fe-head" style="left:4%;top:46%;width:56%;--fs:6.4;text-align:left">Relax &amp; Unwind</p>
+<img class="fe fe-prod" src="../case-study/bannerfactory/product-nitezen.png" alt="" style="left:70%;top:4%;height:92%;--tx:0%">
+<img class="fe fe-badge" src="../case-study/bannerfactory/badge-0.png" alt="" style="opacity:0">
+<span class="fe fe-cta" style="opacity:0">Shop Now</span>
+<span class="fan-lbl">320×100</span>
+</div>
+<div class="fan-b" data-size="300x600" style="left:0.0%;top:32.0%;width:16.5%;height:66.0%;--i:4" role="img" aria-label="Illustration: the banner laid out at 300 by 600">
+<img class="fe fe-logo" src="../case-study/bannerfactory/logo-now-solutions-white.svg" alt="" style="left:15%;top:4%;width:70%">
+<p class="fe fe-head" style="left:8%;top:15%;width:84%;--fs:11;text-align:center">Relax &amp; Unwind</p>
+<img class="fe fe-prod" src="../case-study/bannerfactory/product-nitezen.png" alt="" style="left:50%;top:31%;height:43%;--tx:-50%">
+<img class="fe fe-badge" src="../case-study/bannerfactory/badge-0.png" alt="" style="left:36%;top:76%;width:28%">
+<span class="fe fe-cta" style="left:18%;top:88%;width:64%;--fs:6">Shop Now</span>
+<span class="fan-lbl">300×600</span>
+</div>
+<div class="fan-b" data-size="160x600" style="left:18.5%;top:32.0%;width:8.8%;height:66.0%;--i:5" role="img" aria-label="Illustration: the banner laid out at 160 by 600">
+<img class="fe fe-logo" src="../case-study/bannerfactory/logo-now-solutions-white.svg" alt="" style="left:10%;top:4%;width:80%">
+<p class="fe fe-head" style="left:6%;top:15%;width:88%;--fs:13.5;text-align:center">Relax &amp; Unwind</p>
+<img class="fe fe-prod" src="../case-study/bannerfactory/product-nitezen.png" alt="" style="left:50%;top:31%;height:43%;--tx:-50%">
+<img class="fe fe-badge" src="../case-study/bannerfactory/badge-0.png" alt="" style="left:30%;top:76%;width:40%">
+<span class="fe fe-cta" style="left:12%;top:88%;width:76%;--fs:8">Shop Now</span>
+<span class="fan-lbl">160×600</span>
+</div>
+<div class="fan-b" data-size="300x250" style="left:29.3%;top:32.0%;width:16.5%;height:27.6%;--i:6" role="img" aria-label="Illustration: the banner laid out at 300 by 250">
+<img class="fe fe-logo" src="../case-study/bannerfactory/logo-now-solutions-white.svg" alt="" style="left:8%;top:8%;width:40%">
+<p class="fe fe-head" style="left:8%;top:36%;width:52%;--fs:8.5;text-align:left">Relax &amp; Unwind</p>
+<img class="fe fe-prod" src="../case-study/bannerfactory/product-nitezen.png" alt="" style="left:62%;top:6%;height:88%;--tx:0%">
+<img class="fe fe-badge" src="../case-study/bannerfactory/badge-0.png" alt="" style="left:8%;top:72%;width:17%">
+<span class="fe fe-cta" style="left:31%;top:75%;width:30%;--fs:4.2">Shop Now</span>
+<span class="fan-lbl">300×250</span>
+</div>
+<div class="fan-b" data-size="336x280" style="left:47.8%;top:32.0%;width:18.5%;height:30.8%;--i:7" role="img" aria-label="Illustration: the banner laid out at 336 by 280">
+<img class="fe fe-logo" src="../case-study/bannerfactory/logo-now-solutions-white.svg" alt="" style="left:8%;top:8%;width:40%">
+<p class="fe fe-head" style="left:8%;top:36%;width:52%;--fs:8.5;text-align:left">Relax &amp; Unwind</p>
+<img class="fe fe-prod" src="../case-study/bannerfactory/product-nitezen.png" alt="" style="left:62%;top:6%;height:88%;--tx:0%">
+<img class="fe fe-badge" src="../case-study/bannerfactory/badge-0.png" alt="" style="left:8%;top:72%;width:17%">
+<span class="fe fe-cta" style="left:31%;top:75%;width:30%;--fs:4.2">Shop Now</span>
+<span class="fan-lbl">336×280</span>
+</div>
+<div class="fan-b" data-size="250x250" style="left:68.3%;top:32.0%;width:13.8%;height:27.6%;--i:8" role="img" aria-label="Illustration: the banner laid out at 250 by 250">
+<img class="fe fe-logo" src="../case-study/bannerfactory/logo-now-solutions-white.svg" alt="" style="left:8%;top:8%;width:40%">
+<p class="fe fe-head" style="left:8%;top:36%;width:52%;--fs:8.5;text-align:left">Relax &amp; Unwind</p>
+<img class="fe fe-prod" src="../case-study/bannerfactory/product-nitezen.png" alt="" style="left:62%;top:6%;height:88%;--tx:0%">
+<img class="fe fe-badge" src="../case-study/bannerfactory/badge-0.png" alt="" style="left:8%;top:72%;width:17%">
+<span class="fe fe-cta" style="left:31%;top:75%;width:30%;--fs:4.2">Shop Now</span>
+<span class="fan-lbl">250×250</span>
+</div>
+<div class="fan-b" data-size="200x200" style="left:84.1%;top:32.0%;width:11.0%;height:22.0%;--i:9" role="img" aria-label="Illustration: the banner laid out at 200 by 200">
+<img class="fe fe-logo" src="../case-study/bannerfactory/logo-now-solutions-white.svg" alt="" style="left:8%;top:8%;width:40%">
+<p class="fe fe-head" style="left:8%;top:36%;width:52%;--fs:8.5;text-align:left">Relax &amp; Unwind</p>
+<img class="fe fe-prod" src="../case-study/bannerfactory/product-nitezen.png" alt="" style="left:62%;top:6%;height:88%;--tx:0%">
+<img class="fe fe-badge" src="../case-study/bannerfactory/badge-0.png" alt="" style="left:8%;top:72%;width:17%">
+<span class="fe fe-cta" style="left:31%;top:75%;width:30%;--fs:4.2">Shop Now</span>
+<span class="fan-lbl">200×200</span>
+</div>
+</div>
+<p class="bv-note">Illustration of the layout rules. Real output from the app is below.</p>
+</div>
+</li>
 </ol>
-</figcaption>
-</figure>
 </div></section>
 
-<section class="sec alt"><div class="wrap">
-<div class="intro">
-<p class="eb">One asset, every placement</p>
-<h2 class="h2 narrow">The same creative, laid out for each size by rule.</h2>
-<p class="p narrow">Real output from one template built in the app: NOW Solutions niteZen. One product shot, logo, badge and headline, laid out for every placement.</p>
+<section class="bv-data" aria-labelledby="data-h"><div class="wrap">
+<p class="bv-eb">By the numbers</p>
+<h2 id="data-h" class="bv-h2">What changed.</h2>
+<ul class="bv-stats">
+<li class="bv-stat"><p class="bv-num" aria-hidden="true"><span data-count="16">16</span></p><p class="bv-lab" aria-hidden="true">ad sizes from one upload</p><span class="vh">16 ad sizes from one upload</span></li>
+<li class="bv-stat"><p class="bv-num" aria-hidden="true"><span data-count="1">1</span> <small>day</small></p><p class="bv-lab" aria-hidden="true">to produce a full banner set, down from two weeks</p><span class="vh">1 business day to produce a full banner set, down from two weeks</span></li>
+<li class="bv-stat"><p class="bv-num" aria-hidden="true"><span data-count="3">3</span></p><p class="bv-lab" aria-hidden="true">layout plans: wide, tall and square</p><span class="vh">3 layout plans: wide, tall and square</span></li>
+<li class="bv-stat"><p class="bv-num" aria-hidden="true"><span data-count="50">50</span> <small>KB</small></p><p class="bv-lab" aria-hidden="true">file size target, checked before export</p><span class="vh">50 kilobyte file size target, checked before export</span></li>
+</ul>
+
+<figure class="bv-ba">
+<figcaption class="bv-ba-t">Time to produce one banner set</figcaption>
+<div class="bv-bar-row"><span class="bv-bar-k">By hand</span><span class="bv-bar"><span class="bv-fill is-manual" style="--w:100%"></span></span><span class="bv-bar-v">2 weeks</span></div>
+<div class="bv-bar-row"><span class="bv-bar-k">BannerFactory</span><span class="bv-bar"><span class="bv-fill is-bf" style="--w:10%"></span></span><span class="bv-bar-v">1 day</span></div>
+<p class="vh">By hand, about two weeks, or ten business days. With BannerFactory, one business day.</p>
+</figure>
+
+<div class="bv-sizes">
+<h3 class="bv-h3">All 16 sizes, drawn to scale</h3>
+<div class="sz-grp"><p class="sz-g">Wide <span>8</span></p>
+<ul class="bv-sz" aria-label="Wide sizes">
+<li class="sz"><span class="sz-box" style="width:272px;height:70px" aria-hidden="true"></span><span class="sz-t"><b>970×250</b> Billboard</span></li>
+<li class="sz"><span class="sz-box" style="width:274px;height:15px" aria-hidden="true"></span><span class="sz-t"><b>980×55</b> Panorama</span></li>
+<li class="sz"><span class="sz-box" style="width:204px;height:25px" aria-hidden="true"></span><span class="sz-t"><b>728×90</b> Leaderboard</span></li>
+<li class="sz"><span class="sz-box" style="width:131px;height:17px" aria-hidden="true"></span><span class="sz-t"><b>468×60</b> Banner</span></li>
+<li class="sz"><span class="sz-box" style="width:116px;height:35px" aria-hidden="true"></span><span class="sz-t"><b>414×125</b> Mobile leaderboard</span></li>
+<li class="sz"><span class="sz-box" style="width:90px;height:28px" aria-hidden="true"></span><span class="sz-t"><b>320×100</b> Large mobile banner</span></li>
+<li class="sz"><span class="sz-box" style="width:90px;height:14px" aria-hidden="true"></span><span class="sz-t"><b>320×50</b> Mobile banner</span></li>
+<li class="sz"><span class="sz-box" style="width:84px;height:14px" aria-hidden="true"></span><span class="sz-t"><b>300×50</b> Small mobile banner</span></li>
+</ul></div>
+<div class="sz-grp"><p class="sz-g">Square and rectangle <span>5</span></p>
+<ul class="bv-sz" aria-label="Square and rectangle sizes">
+<li class="sz"><span class="sz-box" style="width:302px;height:302px" aria-hidden="true"></span><span class="sz-t"><b>1080×1080</b> Social square</span></li>
+<li class="sz"><span class="sz-box" style="width:94px;height:78px" aria-hidden="true"></span><span class="sz-t"><b>336×280</b> Large rectangle</span></li>
+<li class="sz"><span class="sz-box" style="width:84px;height:70px" aria-hidden="true"></span><span class="sz-t"><b>300×250</b> Medium rectangle</span></li>
+<li class="sz"><span class="sz-box" style="width:70px;height:70px" aria-hidden="true"></span><span class="sz-t"><b>250×250</b> Square</span></li>
+<li class="sz"><span class="sz-box" style="width:56px;height:56px" aria-hidden="true"></span><span class="sz-t"><b>200×200</b> Small square</span></li>
+</ul></div>
+<div class="sz-grp"><p class="sz-g">Tall <span>3</span></p>
+<ul class="bv-sz" aria-label="Tall sizes">
+<li class="sz"><span class="sz-box" style="width:84px;height:168px" aria-hidden="true"></span><span class="sz-t"><b>300×600</b> Half page</span></li>
+<li class="sz"><span class="sz-box" style="width:45px;height:168px" aria-hidden="true"></span><span class="sz-t"><b>160×600</b> Wide skyscraper</span></li>
+<li class="sz"><span class="sz-box" style="width:34px;height:168px" aria-hidden="true"></span><span class="sz-t"><b>120×600</b> Skyscraper</span></li>
+</ul></div>
 </div>
+</div></section>
+
+<section class="bv-out" aria-labelledby="out-h"><div class="wrap">
+<p class="bv-eb">Real output</p>
+<h2 id="out-h" class="bv-h2">One template, every placement.</h2>
 <div class="ads-board">
 <div class="ads-row">
 <figure class="ad a970"><img src="../images/bf-nz/nz-970x250-1x.jpg" srcset="../images/bf-nz/nz-970x250-1x.jpg 970w, ../images/bf-nz/nz-970x250.jpg 1940w" sizes="(max-width:640px) 92vw, 582px" width="970" height="250" alt="NOW Solutions niteZen banner at 970 by 250, the billboard size: Relax and Unwind, with the niteZen body cream tube and a Shop Now button" loading="lazy" decoding="async"><figcaption>970×250</figcaption></figure>
@@ -143,59 +265,26 @@
 </div>
 </div>
 </div>
+
 </div></section>
 
-<section class="sec"><div class="wrap">
-<p class="eb">How AI is used</p>
-<h2 class="h2 narrow">A designer shipping software, with AI doing the heavy lifting in code.</h2>
-<div class="g2 tight mt">
-<div class="card big">
-<div class="lbl">Building it</div>
-<h3 class="ct">Spec-driven development</h3>
-<p class="cp">I don't write the code. I write precise product specs, layout rules and acceptance criteria, then direct Claude Code to build them and review the result. Design thinking stays the bottleneck, not engineering hours.</p>
+<section class="bv-uth"><div class="wrap">
+<details class="bv-det">
+<summary><span>Under the hood</span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="bv-det-in">
+<dl class="bv-dl">
+<div><dt>Role</dt><dd>Product designer, product owner</dd></div>
+<div><dt>Stack</dt><dd>Next.js, TypeScript, Tailwind, Konva</dd></div>
+<div><dt>Built with</dt><dd>Claude Code, from my specs</dd></div>
+<div><dt>Output</dt><dd>16 standard ad sizes per upload</dd></div>
+</dl>
+<h3 class="bv-h3">How it gets built</h3>
+<ol class="bv-loop"><li>I write the spec</li><li>Claude Code builds it on a branch</li><li>I review a working preview</li><li>Only then does it merge</li></ol>
+<blockquote class="bv-q"><p>"No generic stretching. Each size gets one of three zone plans by aspect ratio. Text auto-shrinks per banner: the renderer walks the font size down until the wrapped copy fits its bounding box, and ellipsizes at the floor size instead of clipping."</p><cite>From the project docs</cite></blockquote>
+<h3 class="bv-h3">What's next</h3>
+<p class="bv-p">A brand admin portal, a shared team library, a partner portal, and a white label version for lean CPG teams. Further out: learn from ad performance data and recommend which creative to run.</p>
 </div>
-<div class="card big">
-<div class="lbl">Where it's going</div>
-<h3 class="ct">Creative that learns from results</h3>
-<p class="cp">Next: import ad performance data so the tool can recommend which creative to run, with built-in A/B testing to prove it.</p>
-</div>
-</div>
-</div></section>
-
-<section class="sec alt"><div class="wrap">
-<div class="intro">
-<p class="eb">Process</p>
-<h2 class="h2 narrow">Layout rules in, reviewed software out.</h2>
-<p class="p narrow">I design and direct, and Claude Code writes the code. Every change runs through the same loop, and nothing merges until I've seen it working.</p>
-</div>
-<ol class="steps">
-<li><h3 class="ct">I write the spec</h3><p class="cp">Product specs, layout rules from my Figma banner system, and acceptance criteria that say exactly what done looks like.</p></li>
-<li><h3 class="ct">Claude Code builds on a branch</h3><p class="cp">Each change is built on its own branch, so the working version is never touched while work is in progress.</p></li>
-<li><h3 class="ct">I review a deploy preview</h3><p class="cp">Every branch gets a working copy at its own link. I upload real assets and check every size the way a designer would.</p></li>
-<li class="gate"><h3 class="ct">Then it merges</h3><p class="cp">Only after I sign off does the change merge. The legibility checks came from the same idea: catch problems before export, not after.</p></li>
-</ol>
-<div class="spec">
-<div class="lbl">From the project docs</div>
-<blockquote><p>"No generic stretching. Each size gets one of three zone plans by aspect ratio.</p><p>Text auto-shrinks per banner: the renderer walks the font size down until the wrapped copy fits its bounding box, and ellipsizes at the floor size instead of clipping.</p><p>File weight monitor: encodes each active banner with the current export settings and reports real KB, color-coded against the standard Amazon DSP guidance of 50 KB and the 200 KB ceiling."</p></blockquote>
-<p class="note">BannerFactory layout and export rules</p>
-</div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-<div class="intro">
-<p class="eb">Roadmap</p>
-<h2 class="h2">From an internal tool to a product for lean brand teams.</h2>
-</div>
-<div class="g4">
-<div class="card"><h3 class="ct flush">Brand admin portal</h3><p class="cp">Approved taglines and assets in one place, so every banner starts on-brand.</p></div>
-<div class="card"><h3 class="ct flush">Shared team library</h3><p class="cp">Shared accounts, templates and asset library for a whole creative team.</p></div>
-<div class="card"><h3 class="ct flush">Partner portal</h3><p class="cp">Retailers and vendors pull brand-approved materials themselves.</p></div>
-<div class="card"><h3 class="ct flush">White label</h3><p class="cp">A version for CPG companies with limited design resources.</p></div>
-</div>
-<div class="card big hl mt">
-<p class="eb">Impact</p>
-<p style="font:500 clamp(20px,2.4vw,24px)/1.4 Inter,sans-serif;margin:0">Cut banner production from a two-week turnaround to one business day. Every size exports within Amazon's file weight requirements, so the set is ready to upload.</p>
-</div>
+</details>
 </div></section>
 
 <section class="sec end"><div class="wrap next">
@@ -211,6 +300,5 @@
 <span>© TIMIMBO LLC</span>
 <a href="mailto:heytim@timimbo.com">heytim@timimbo.com</a>
 </div></footer>
-
 </body>
 </html>
