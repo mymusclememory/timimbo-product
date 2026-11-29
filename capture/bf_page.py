@@ -5,8 +5,8 @@
 import os, json, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
-V = '20261129b'   # asset version tag for bf.css and bf.js (bump when either changes)
-SV = '20261129a'  # shared styles.css version (keep in step with the other pages)
+V = '20261130a'   # asset version tag for bf.css and bf.js (bump when either changes)
+SV = '20261130a'  # shared styles.css version (keep in step with the other pages)
 A = '../case-study/bannerfactory/'
 
 # Every size the app ships, with the app's own names.
@@ -195,13 +195,13 @@ page = f'''<!doctype html>
 <h2 id="data-h" class="bv-h2">What changed.</h2>
 <ul class="bv-stats">
 <li class="bv-stat"><p class="bv-num" aria-hidden="true"><span data-count="16">16</span></p><p class="bv-lab" aria-hidden="true">ad sizes from one upload</p><span class="vh">16 ad sizes from one upload</span></li>
-<li class="bv-stat"><p class="bv-num" aria-hidden="true"><span data-count="1">1</span> <small>day</small></p><p class="bv-lab" aria-hidden="true">to produce a full banner set, down from two weeks</p><span class="vh">1 business day to produce a full banner set, down from two weeks</span></li>
+<li class="bv-stat"><p class="bv-num" aria-hidden="true"><span data-count="1">1</span> <small>day</small></p><p class="bv-lab" aria-hidden="true">to produce a 10-banner set, down from two weeks, all formatted and compliant for the Amazon platform</p><span class="vh">1 day to produce a 10-banner set, down from two weeks, all formatted and compliant for the Amazon platform</span></li>
 <li class="bv-stat"><p class="bv-num" aria-hidden="true"><span data-count="3">3</span></p><p class="bv-lab" aria-hidden="true">layout plans: wide, tall and square</p><span class="vh">3 layout plans: wide, tall and square</span></li>
 <li class="bv-stat"><p class="bv-num" aria-hidden="true"><span data-count="50">50</span> <small>KB</small></p><p class="bv-lab" aria-hidden="true">file size target, checked before export</p><span class="vh">50 kilobyte file size target, checked before export</span></li>
 </ul>
 
 <figure class="bv-ba">
-<figcaption class="bv-ba-t">Time to produce one banner set</figcaption>
+<figcaption class="bv-ba-t">Time to produce a 10-banner set</figcaption>
 <div class="bv-bar-row"><span class="bv-bar-k">By hand</span><span class="bv-bar"><span class="bv-fill is-manual" style="--w:100%"></span></span><span class="bv-bar-v">2 weeks</span></div>
 <div class="bv-bar-row"><span class="bv-bar-k">BannerFactory</span><span class="bv-bar"><span class="bv-fill is-bf" style="--w:10%"></span></span><span class="bv-bar-v">1 day</span></div>
 <p class="vh">By hand, about two weeks, or ten business days. With BannerFactory, one business day.</p>

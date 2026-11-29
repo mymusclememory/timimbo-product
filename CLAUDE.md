@@ -158,7 +158,10 @@ BannerFactory (repo mymusclememory/NOWbannerflow):
   "One asset, every placement" sample banners are real output from Tim's
   NOW Solutions niteZen template (PC_Demo.json, "Relax & Unwind"),
   rendered by running the app and importing the template, saved in
-  site/images/bf-nz/ (nz-<size>.jpg at 2x, -1x.jpg at native size).
+  site/images/bf-nz/ (nz-01..08 and nzbg-01..04, .jpg at 2x and
+  -1x.jpg at native size). NEVER put an ad size like 728x90 in an image
+  name or "ad"/"ads-" in a class: ad blockers (Brave, EasyList) hide them,
+  which emptied this board in Nov 2026. Check with the EasyList audit.
   Tim's one change to his template: the 336x280 logo is nudged left
   (offset dx -0.0386) so it centers on the copy. A second board (nzbg-*)
   shows background images: the product layer turned off, and Tim's
