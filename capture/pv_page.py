@@ -135,7 +135,7 @@ page = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Photography + Video | Tim Imbordino, TIMIMBO</title>
+<title>Product Photography + Video | Tim Imbordino, Creative Director</title>
 <meta name="description" content="Product, lifestyle and campaign photography and video for CPG and wellness brands by Tim Imbordino: NOW, NOW Solutions, True Citrus, Nuzest, N2 Water and more.">
 <meta name="theme-color" content="#0D1015">
 <link rel="canonical" href="https://design.timimbo.com/photo-video/">
@@ -164,6 +164,9 @@ page = f'''<!doctype html>
 <script src="../pv.js?v=20261130a" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W7M3JPSCNG"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-W7M3JPSCNG');</script>
+<meta name="keywords" content="Tim Imbordino, TIMIMBO, creative director, art director, product photography, lifestyle photography, CPG photography, product video, brand video, wellness brands">
+<meta name="author" content="Tim Imbordino">
+<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"CollectionPage","name":"Photography + Video portfolio","url":"https://design.timimbo.com/photo-video/","description":"Product, lifestyle and campaign photography and video for CPG and wellness brands by Tim Imbordino: NOW, NOW Solutions, True Citrus, Nuzest, N2 Water and more.","author":{{"@id":"https://design.timimbo.com/#tim"}},"creator":{{"@type":"Person","@id":"https://design.timimbo.com/#tim","name":"Tim Imbordino"}},"isPartOf":{{"@type":"WebSite","url":"https://design.timimbo.com/"}}}}]}}</script>
 </head>
 <body class="ui-inter pv-page">
 <a class="skip" href="#main">Skip to content</a>

@@ -244,6 +244,19 @@ NOW 31,000 Tests campaign (site/now-31000/):
   templates of bf_page.py, design_page.py and pv_page.py (braces doubled
   there, they are f-strings). Any new page needs it too.
 
+## Search and AI discovery (Nov 2026)
+
+- Every page has a keyword-led title ("<Page> | Tim Imbordino, Creative
+  Director"), meta description, meta keywords, author, and JSON-LD: the
+  home page carries the Person (@id https://design.timimbo.com/#tim, Tim,
+  Creative Director, TIMIMBO LLC, knowsAbout) and WebSite; each other page
+  is a CreativeWork or CollectionPage pointing at that Person. Generated
+  pages hold these in their generator's head template (braces doubled).
+- site/robots.txt welcomes search engines and AI crawlers and names the
+  sitemap; site/sitemap.xml lists the 7 pages (update lastmod and add any
+  new page); site/llms.txt is a plain summary for AI assistants. Keep all
+  three true to the facts above: no invented clients, results or places.
+
 ## Performance and touch targets
 
 - Large images ship with smaller variants (-420, -700, -800, -1200)

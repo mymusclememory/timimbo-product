@@ -141,7 +141,7 @@ page = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BannerFactory case study | Tim Imbordino, TIMIMBO</title>
+<title>BannerFactory case study | Tim Imbordino, Creative Director</title>
 <meta name="description" content="BannerFactory: one upload in, 16 standard display banner sizes out, each laid out by rule. Designed by Tim Imbordino and built by Claude Code from his specs.">
 <meta name="theme-color" content="#0D1015">
 <link rel="canonical" href="https://design.timimbo.com/bannerfactory/">
@@ -170,6 +170,9 @@ page = f'''<!doctype html>
 <script src="bf.js?v={V}" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W7M3JPSCNG"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-W7M3JPSCNG');</script>
+<meta name="keywords" content="Tim Imbordino, TIMIMBO, creative director, art director, display banner automation, Amazon DSP banners, creative tooling, design systems, ad creative production, Claude Code">
+<meta name="author" content="Tim Imbordino">
+<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"CreativeWork","name":"BannerFactory","url":"https://design.timimbo.com/bannerfactory/","description":"BannerFactory: one upload in, 16 standard display banner sizes out, each laid out by rule. Designed by Tim Imbordino and built by Claude Code from his specs.","author":{{"@id":"https://design.timimbo.com/#tim"}},"creator":{{"@type":"Person","@id":"https://design.timimbo.com/#tim","name":"Tim Imbordino"}},"isPartOf":{{"@type":"WebSite","url":"https://design.timimbo.com/"}}}}]}}</script>
 </head>
 <body class="ui-inter bf bfv">
 <a class="skip" href="#main">Skip to content</a>
