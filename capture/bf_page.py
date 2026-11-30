@@ -57,10 +57,10 @@ SPECS = {
                     prod=prod(100, 30, 108), badge=badge(19, 110, 66)),
     '160x600': dict(logo=logo(14, 30, 132), head=head(80, 100, 25, THREE), cta=cta(80, 532, 120, 38),
                     prod=prod(33, 215, 94), badge=badge(49, 468, 62)),
-    '320x100': dict(logo=logo(12, 36, 96), head=head(170, 19.2, 15, LONG), cta=cta(170, 57, 82, 24),
-                    prod=prod(248, -8, 54, 10), badge=None),
-    '320x50': dict(logo=logo(8, 13, 84), head=head(165, 11.2, 15, LONG), cta=None,
-                   prod=prod(255, -10, 40, 10), badge=None),
+    '320x100': dict(logo=logo(8, 39, 74), head=head(142, 20, 14, LONG), cta=cta(142, 55, 80, 24),
+                    prod=prod(204, -8, 50, 10), badge=badge(264, 37, 48)),
+    '320x50': dict(logo=logo(6, 15, 70), head=head(128, 13, 13, LONG), cta=cta(281, 13, 66, 24),
+                   prod=prod(190, -8, 38, 10), badge=None),
 }
 def scaled(spec, s):
     out = {}
@@ -222,8 +222,8 @@ page = f'''<!doctype html>
 <li class="bv-step" data-step="type">
 <div class="bv-step-t"><span class="bv-n" aria-hidden="true">2</span><h3><span class="vh">Step 2: </span>Type the message</h3><p>Write the headline and tagline in one place.</p></div>
 <div class="bv-step-v">
-<div class="ty-form" role="img" aria-label="Animation: the headline Relax and Unwind and the tagline Body cream with melatonin and lavender type into two input fields">
-<div class="ty-f"><span class="ty-l">Headline</span><span class="ty-in"><span class="ty-txt" data-text="Relax &amp; Unwind">Relax &amp; Unwind</span><i class="ty-caret"></i></span></div>
+<div class="ty-form" role="img" aria-label="Animation: the headline Nighttime Magnesium Ritual and the tagline Body cream with melatonin and lavender type into two input fields">
+<div class="ty-f"><span class="ty-l">Headline</span><span class="ty-in"><span class="ty-txt" data-text="Nighttime Magnesium Ritual">Nighttime Magnesium Ritual</span><i class="ty-caret"></i></span></div>
 <div class="ty-f"><span class="ty-l">Tagline</span><span class="ty-in"><span class="ty-txt" data-text="Body cream with melatonin &amp; lavender">Body cream with melatonin &amp; lavender</span><i class="ty-caret"></i></span></div>
 </div>
 </div>
