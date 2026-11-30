@@ -5,8 +5,8 @@
 import os, json, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
-V = '20261130a'   # asset version tag for bf.css and bf.js (bump when either changes)
-SV = '20261130a'  # shared styles.css version (keep in step with the other pages)
+V = '20261130c'   # asset version tag for bf.css and bf.js (bump when either changes)
+SV = '20261130b'  # shared styles.css version (keep in step with the other pages)
 A = '../case-study/bannerfactory/'
 
 # Every size the app ships, with the app's own names.
@@ -16,57 +16,107 @@ SIZES = [('970x250', 'Billboard'), ('980x55', 'Panorama'), ('728x90', 'Leaderboa
          ('300x250', 'Medium rectangle'), ('250x250', 'Square'), ('200x200', 'Small square'),
          ('300x600', 'Half page'), ('160x600', 'Wide skyscraper'), ('120x600', 'Skyscraper')]
 
-# Step 3 illustration. Stage is 1000 x 500; each banner is drawn at 0.55 scale.
-# Element boxes are % of the banner: logo (left, top, width), head (left, top, width, font in cqw),
-# prod (left, top, height, centred?), badge (left, top, width), cta (left, top, width, font in cqw).
-SQUARE = dict(logo=(8, 8, 40), head=(8, 36, 52, 8.5, 'left'), prod=(62, 6, 88, 0), badge=(8, 72, 17), cta=(31, 75, 30, 4.2))
-LAYOUT = {
-    '970x250': dict(box=(0, 0, 534, 138), logo=(4, 10, 20), head=(4, 38, 46, 5.2, 'left'), prod=(57, 4, 92, 0), badge=(84, 58, 9), cta=(4, 70, 14, 2.1)),
-    '728x90': dict(box=(566, 0, 400, 50), logo=(3, 22, 15), head=(21, 26, 42, 3.6, 'left'), prod=(64, 4, 92, 0), badge=(75, 22, 6), cta=(84, 30, 13, 1.7)),
-    '320x50': dict(box=(566, 66, 176, 28), logo=(3, 22, 22), head=(28, 26, 46, 5.2, 'left'), prod=(80, 4, 92, 0), badge=None, cta=None),
-    '320x100': dict(box=(758, 66, 176, 55), logo=(4, 10, 28), head=(4, 46, 56, 6.4, 'left'), prod=(70, 4, 92, 0), badge=None, cta=None),
-    '300x600': dict(box=(0, 160, 165, 330), logo=(15, 4, 70), head=(8, 15, 84, 11, 'center'), prod=(50, 31, 43, 1), badge=(36, 76, 28), cta=(18, 88, 64, 6)),
-    '160x600': dict(box=(185, 160, 88, 330), logo=(10, 4, 80), head=(6, 15, 88, 13.5, 'center'), prod=(50, 31, 43, 1), badge=(30, 76, 40), cta=(12, 88, 76, 8)),
-    '300x250': dict(box=(293, 160, 165, 138), **SQUARE),
-    '336x280': dict(box=(478, 160, 185, 154), **SQUARE),
-    '250x250': dict(box=(683, 160, 138, 138), **SQUARE),
-    '200x200': dict(box=(841, 160, 110, 110), **SQUARE),
-}
-MASTER = dict(box=(417, 181, 165, 138), **SQUARE)
+# Step 3 illustration (stage 1000 x 520, banners at 0.55 scale): one banner fans out into ten sizes.
+# Laid out to match Tim's own niteZen banners (Nov 2026 references: 970x250, 728x90, 300x600, 300x250);
+# the other six sizes follow the same system. Every box is in the banner's real pixels, then written as %
+# of the banner (and type as cqw), so the 0.55-scale drawing is exact.
+# Type is Jost (400 headline, 700 button), the closest Google font to the template's Futura.
+LOGO_AR, BADGE_AR, PROD_AR = 387.56 / 110.75, 144 / 77, 324 / 791
+# Jost 400 metrics (measured in Chrome): cap height 0.74em; with line-height 1.1 the cap top sits 0.155em below
+# the line box top. Widths in em for each headline line.
+LH, CAP_OFF = 1.1, 0.155
+WIDTH = {'Nighttime': 4.165, 'Magnesium Ritual': 7.465, 'Magnesium': 4.869, 'Ritual': 2.296,
+         'Relax &': 3.181, 'Unwind': 3.181}
+LONG, SHORT, THREE = ['Nighttime', 'Magnesium Ritual'], ['Relax &', 'Unwind'], ['Nighttime', 'Magnesium', 'Ritual']
 
-def pct(v): return f'{v}%'
-def el_style(kind, spec):
-    if spec is None: return 'opacity:0'
-    if kind == 'logo' or kind == 'badge':
-        l, t, w = spec; return f'left:{l}%;top:{t}%;width:{w}%'
-    if kind == 'head':
-        l, t, w, fs, al = spec; return f'left:{l}%;top:{t}%;width:{w}%;--fs:{fs};text-align:{al}'
-    if kind == 'prod':
-        l, t, h, c = spec; return f'left:{l}%;top:{t}%;height:{h}%;--tx:{-50 if c else 0}%'
-    if kind == 'cta':
-        l, t, w, fs = spec; return f'left:{l}%;top:{t}%;width:{w}%;--fs:{fs}'
+def r(v): return round(v, 2)
+def pic(x, y, w, ar, rot=0): return dict(x=x, y=y, w=w, h=w / ar, rot=rot)
+def logo(x, y, w): return pic(x, y, w, LOGO_AR)
+def badge(x, y, w): return pic(x, y, w, BADGE_AR)
+def prod(x, y, w, rot=0): return pic(x, y, w, PROD_AR, rot)
+def head(cx, cap, fs, lines):     # centred on cx, cap: the top of the first line's capitals
+    w = max(WIDTH[l] for l in lines) * fs * 1.06
+    return dict(x=cx - w / 2, y=cap - CAP_OFF * fs, w=w, h=LH * fs * len(lines), fs=fs, lines=lines)
+SHOP_W = 5.805   # "SHOP NOW" in Jost 700, em
+def cta(cx, y, w, h): return dict(x=cx - w / 2, y=y, w=w, h=h, fs=min(h * 0.54, w * 0.76 / SHOP_W))
+
+SPECS = {
+    # Tim's references
+    '970x250': dict(logo=logo(36, 79, 240), head=head(499, 46, 54, LONG), cta=cta(499, 173, 137, 35),
+                    prod=prod(727, 3, 128, 10), badge=badge(848, 161, 100)),
+    '728x90': dict(logo=logo(18, 29, 110), head=head(402, 19.7, 27.5, LONG), cta=cta(670, 50, 90, 29),
+                   prod=prod(518, -13, 85, 10), badge=badge(642, 9, 66)),
+    '300x600': dict(logo=logo(40, 32, 220), head=head(150, 135, 32, LONG), cta=cta(150, 537, 130, 40),
+                    prod=prod(91, 238, 118), badge=badge(222, 467, 62)),
+    '300x250': dict(logo=logo(13, 15, 128), head=head(77, 78, 31.4, SHORT), cta=cta(77, 207, 110, 36),
+                    prod=prod(142, 40, 160), badge=badge(27, 148, 100)),
+    # the same system at the other sizes
+    '250x250': dict(logo=logo(10, 15, 108), head=head(64, 70, 27, SHORT), cta=cta(64, 199, 96, 32),
+                    prod=prod(122, 38, 135), badge=badge(22, 138, 84)),
+    '200x200': dict(logo=logo(8, 12, 88), head=head(52, 56, 22, SHORT), cta=cta(52, 160, 80, 27),
+                    prod=prod(100, 30, 108), badge=badge(19, 110, 66)),
+    '160x600': dict(logo=logo(14, 30, 132), head=head(80, 100, 25, THREE), cta=cta(80, 532, 120, 38),
+                    prod=prod(33, 215, 94), badge=badge(49, 468, 62)),
+    '320x100': dict(logo=logo(12, 36, 96), head=head(170, 19.2, 15, LONG), cta=cta(170, 57, 82, 24),
+                    prod=prod(248, -8, 54, 10), badge=None),
+    '320x50': dict(logo=logo(8, 13, 84), head=head(165, 11.2, 15, LONG), cta=None,
+                   prod=prod(255, -10, 40, 10), badge=None),
+}
+def scaled(spec, s):
+    out = {}
+    for k, e in spec.items():
+        if e is None: out[k] = None; continue
+        e = dict(e)
+        for f in ('x', 'y', 'w', 'h', 'fs'):
+            if f in e: e[f] *= s
+        out[k] = e
+    return out
+SPECS['336x280'] = scaled(SPECS['300x250'], 1.12)   # 336x280 is 300x250 at 1.12x, exactly
+
+STAGE = {'970x250': (0, 0), '728x90': (566, 0), '320x50': (566, 66), '320x100': (758, 66),
+         '300x600': (0, 160), '160x600': (185, 160), '300x250': (293, 160), '336x280': (478, 160),
+         '250x250': (683, 160), '200x200': (841, 160)}
+def build(size):
+    W, H = map(int, size.split('x'))
+    spec = dict(SPECS[size])
+    x, y = STAGE[size]
+    spec['box'] = (x, y, W * 0.55, H * 0.55); spec['W'] = W; spec['H'] = H
+    return spec
+LAYOUT = {s: build(s) for s in STAGE}
+MASTER = dict(build('300x250')); MASTER['box'] = (417, 181, 165, 137.5)
+
+def el_style(kind, e, W, H):
+    if e is None: return 'opacity:0'
+    st = f"left:{r(e['x'] / W * 100)}%;top:{r(e['y'] / H * 100)}%;width:{r(e['w'] / W * 100)}%;height:{r(e['h'] / H * 100)}%"
+    if 'fs' in e: st += f";--fs:{r(e['fs'] / W * 100)}"
+    st += f";transform:rotate({e.get('rot', 0)}deg)" if kind == 'prod' else ''
+    return st + ';opacity:1'
 
 def box_style(b):
     x, y, w, h = b
-    return f'left:{x/10}%;top:{y/5}%;width:{w/10}%;height:{h/5}%'
+    return f'left:{r(x / 10)}%;top:{r(y / 5.2)}%;width:{r(w / 10)}%;height:{r(h / 5.2)}%'   # stage is 1000 x 520
 
 def mini(size, spec, i):
     w, h = size.split('x')
+    W, H = spec['W'], spec['H']
     return f'''<div class="fan-b" data-size="{size}" style="{box_style(spec['box'])};--i:{i}" role="img" aria-label="Illustration: the banner laid out at {w} by {h}">
-<img class="fe fe-logo" src="{A}logo-now-solutions-white.svg" alt="" style="{el_style('logo', spec['logo'])}">
-<p class="fe fe-head" style="{el_style('head', spec['head'])}">Relax &amp; Unwind</p>
-<img class="fe fe-prod" src="{A}product-nitezen.png" alt="" style="{el_style('prod', spec['prod'])}">
-<img class="fe fe-badge" src="{A}badge-0.png" alt="" style="{el_style('badge', spec['badge'])}">
-<span class="fe fe-cta" style="{el_style('cta', spec['cta'])}">Shop Now</span>
+<div class="fan-in">
+<img class="fe fe-logo" src="{A}logo-now-solutions-white.svg" alt="" style="{el_style('logo', spec['logo'], W, H)}">
+<p class="fe fe-head" style="{el_style('head', spec['head'], W, H)}">{'<br>'.join(E(l) for l in spec['head']['lines'])}</p>
+<img class="fe fe-prod" src="{A}product-nitezen.png" alt="" style="{el_style('prod', spec['prod'], W, H)}">
+<img class="fe fe-badge" src="{A}badge-0.png" alt="" style="{el_style('badge', spec['badge'], W, H)}">
+<span class="fe fe-cta" style="{el_style('cta', spec['cta'], W, H)}">Shop now</span>
+</div>
 <span class="fan-lbl">{w}×{h}</span>
 </div>'''
 
 def layout_json():
     out = {}
     for size, spec in list(LAYOUT.items()) + [('master', MASTER)]:
+        W, H = spec['W'], spec['H']
         out[size] = {'box': box_style(spec['box'])}
         for k in ('logo', 'head', 'prod', 'badge', 'cta'):
-            out[size][k] = el_style(k, spec[k])
+            out[size][k] = el_style(k, spec[k], W, H)
     return json.dumps(out, separators=(',', ':'))
 
 GROUPS = [('Wide', ['970x250', '980x55', '728x90', '468x60', '414x125', '320x100', '320x50', '300x50']),
@@ -114,7 +164,7 @@ page = f'''<!doctype html>
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Jost:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css?v={SV}">
 <link rel="stylesheet" href="bf.css?v={V}">
 <script src="bf.js?v={V}" defer></script>

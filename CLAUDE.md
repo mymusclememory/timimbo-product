@@ -55,6 +55,16 @@ Pages:
   white logo from the app repo). The step 3 banners are an HTML
   illustration of the layout rules, labeled as such; real output is the
   board below it. bf.css/bf.js carry their own ?v (V in bf_page.py).
+  The step 3 banners copy Tim's own niteZen banners (Tim, Nov 2026: "laid
+  out identical to the attached images"; references 970x250, 728x90,
+  300x600, 300x250). SPECS in bf_page.py holds every element in the
+  banner's own pixels; the other sizes follow the same system and
+  336x280 is 300x250 at 1.12x. Wide sizes say "Nighttime Magnesium
+  Ritual" with the tube tilted 10 degrees and bleeding; squares say
+  "Relax & Unwind". Purple-to-pink gradient, white "SHOP NOW" pill in
+  #8A1ED6. Type in Jost (400 headline, 700 button), the closest Google
+  font to the template's Futura, loaded on this page only and used only
+  inside those banners.
 - site/now-creative-guide/: NOW Amazon Creative Guide, an interactive
   rebuild of Tim's Figma design system. Its own light theme in Nunito
   (guide.css), its own script (guide.js) and the logo and icon SVGs
