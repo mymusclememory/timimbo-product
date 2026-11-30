@@ -116,6 +116,8 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="../styles.css?v=20261130a">
 <script src="../motion.js?v=20261130a" defer></script>
 <script src="../pv.js?v=20261130a" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W7M3JPSCNG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-W7M3JPSCNG');</script>
 </head>
 <body class="ui-inter pv-page ds-page">
 <a class="skip" href="#main">Skip to content</a>

@@ -237,6 +237,13 @@ NOW 31,000 Tests campaign (site/now-31000/):
   high click-through rate and conversion. Display, story/reel and Amazon units
   are not shown yet: the Figma seat hit its render limit.
 
+## Analytics
+
+- Google Analytics 4, Measurement ID G-W7M3JPSCNG (Tim, Nov 2026). The
+  gtag snippet sits just before </head> on every page, and in the head
+  templates of bf_page.py, design_page.py and pv_page.py (braces doubled
+  there, they are f-strings). Any new page needs it too.
+
 ## Performance and touch targets
 
 - Large images ship with smaller variants (-420, -700, -800, -1200)
