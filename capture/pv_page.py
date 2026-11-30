@@ -135,7 +135,7 @@ page = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Photography + Video | Tim Imbordino, TIMIMBO</title>
+<title>Product Photography + Video | Tim Imbordino, Creative Director</title>
 <meta name="description" content="Product, lifestyle and campaign photography and video for CPG and wellness brands by Tim Imbordino: NOW, NOW Solutions, True Citrus, Nuzest, N2 Water and more.">
 <meta name="theme-color" content="#0D1015">
 <link rel="canonical" href="https://design.timimbo.com/photo-video/">
@@ -162,6 +162,12 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="../styles.css?v=20261130a">
 <script src="../motion.js?v=20261130a" defer></script>
 <script src="../pv.js?v=20261130a" defer></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],wait_for_update:500}});gtag('consent','default',{{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});try{{var c=localStorage.getItem('tm-consent');if(c)gtag('consent','update',{{analytics_storage:c}});}}catch(e){{}}gtag('js',new Date());gtag('config','G-W7M3JPSCNG');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W7M3JPSCNG"></script>
+<script src="../consent.js?v=20261130a" defer></script>
+<meta name="keywords" content="Tim Imbordino, TIMIMBO, creative director, art director, product photography, lifestyle photography, CPG photography, product video, brand video, wellness brands">
+<meta name="author" content="Tim Imbordino">
+<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"CollectionPage","name":"Photography + Video portfolio","url":"https://design.timimbo.com/photo-video/","description":"Product, lifestyle and campaign photography and video for CPG and wellness brands by Tim Imbordino: NOW, NOW Solutions, True Citrus, Nuzest, N2 Water and more.","author":{{"@id":"https://design.timimbo.com/#tim"}},"creator":{{"@type":"Person","@id":"https://design.timimbo.com/#tim","name":"Tim Imbordino"}},"isPartOf":{{"@type":"WebSite","url":"https://design.timimbo.com/"}}}}]}}</script>
 </head>
 <body class="ui-inter pv-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -204,7 +210,7 @@ page = f'''<!doctype html>
 
 <footer><div class="wrap">
 <span>© TIMIMBO LLC</span>
-<a href="mailto:heytim@timimbo.com">heytim@timimbo.com</a>
+<span class="fl" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 20px"><a href="https://www.linkedin.com/in/timimbo" rel="me noopener" target="_blank">LinkedIn</a><a href="https://www.instagram.com/tim.takes.pictures/" rel="me noopener" target="_blank">Instagram</a><a href="mailto:heytim@timimbo.com">heytim@timimbo.com</a></span>
 </div></footer>
 
 <dialog class="pv-lb" id="pv-lb" aria-label="Viewer">
