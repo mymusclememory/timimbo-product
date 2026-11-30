@@ -44,8 +44,8 @@ SPECS = {
     # Tim's references
     '970x250': dict(logo=logo(36, 79, 240), head=head(499, 46, 54, LONG), cta=cta(499, 173, 137, 35),
                     prod=prod(727, 3, 128, 10), badge=badge(848, 161, 100)),
-    '728x90': dict(logo=logo(18, 29, 110), head=head(402, 19.7, 27.5, LONG), cta=cta(670, 50, 90, 29),
-                   prod=prod(518, -13, 85, 10), badge=badge(642, 9, 66)),
+    '728x90': dict(logo=logo(32, 24, 155), head=head(350, 14, 36.2, LONG), cta=cta(646, 50, 103, 25),
+                   prod=prod(508, -6, 72, 10), badge=badge(620, 5, 70)),
     '300x600': dict(logo=logo(40, 32, 220), head=head(150, 135, 32, LONG), cta=cta(150, 537, 130, 40),
                     prod=prod(91, 238, 118), badge=badge(222, 467, 62)),
     '300x250': dict(logo=logo(13, 15, 128), head=head(77, 78, 31.4, SHORT), cta=cta(77, 207, 110, 36),
