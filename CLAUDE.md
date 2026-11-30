@@ -243,6 +243,11 @@ NOW 31,000 Tests campaign (site/now-31000/):
   gtag snippet sits just before </head> on every page, and in the head
   templates of bf_page.py, design_page.py and pv_page.py (braces doubled
   there, they are f-strings). Any new page needs it too.
+- Cookie notice (Nov 2026): Google Consent Mode v2. The inline head
+  script defaults analytics to denied in the EEA, UK and Switzerland and
+  granted elsewhere, then applies a stored answer (localStorage
+  tm-consent). site/consent.js (own ?v) shows the Accept / Decline notice
+  once and adds "Cookie settings" to the footer. No ad storage, ever.
 
 ## Search and AI discovery (Nov 2026)
 
@@ -256,6 +261,13 @@ NOW 31,000 Tests campaign (site/now-31000/):
   sitemap; site/sitemap.xml lists the 7 pages (update lastmod and add any
   new page); site/llms.txt is a plain summary for AI assistants. Keep all
   three true to the facts above: no invented clients, results or places.
+
+- Tim's profiles and region (Nov 2026): LinkedIn
+  https://www.linkedin.com/in/timimbo, Instagram @tim.takes.pictures
+  (photography). Based in Chicago; serves Chicagoland and Wisconsin and
+  works remotely worldwide. Every footer links LinkedIn and Instagram
+  (rel="me"). Home roles line, in Tim's words: AI product architect,
+  designer, photographer, videographer and design consultant.
 
 ## Performance and touch targets
 

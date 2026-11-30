@@ -168,8 +168,9 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="../styles.css?v={SV}">
 <link rel="stylesheet" href="bf.css?v={V}">
 <script src="bf.js?v={V}" defer></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',region:['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],wait_for_update:500}});gtag('consent','default',{{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});try{{var c=localStorage.getItem('tm-consent');if(c)gtag('consent','update',{{analytics_storage:c}});}}catch(e){{}}gtag('js',new Date());gtag('config','G-W7M3JPSCNG');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-W7M3JPSCNG"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-W7M3JPSCNG');</script>
+<script src="../consent.js?v=20261130a" defer></script>
 <meta name="keywords" content="Tim Imbordino, TIMIMBO, creative director, art director, display banner automation, Amazon DSP banners, creative tooling, design systems, ad creative production, Claude Code">
 <meta name="author" content="Tim Imbordino">
 <script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"CreativeWork","name":"BannerFactory","url":"https://design.timimbo.com/bannerfactory/","description":"BannerFactory: one upload in, 16 standard display banner sizes out, each laid out by rule. Designed by Tim Imbordino and built by Claude Code from his specs.","author":{{"@id":"https://design.timimbo.com/#tim"}},"creator":{{"@type":"Person","@id":"https://design.timimbo.com/#tim","name":"Tim Imbordino"}},"isPartOf":{{"@type":"WebSite","url":"https://design.timimbo.com/"}}}}]}}</script>
@@ -304,7 +305,7 @@ page = f'''<!doctype html>
 
 <footer><div class="wrap">
 <span>© TIMIMBO LLC</span>
-<a href="mailto:heytim@timimbo.com">heytim@timimbo.com</a>
+<span class="fl" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 20px"><a href="https://www.linkedin.com/in/timimbo" rel="me noopener" target="_blank">LinkedIn</a><a href="https://www.instagram.com/tim.takes.pictures/" rel="me noopener" target="_blank">Instagram</a><a href="mailto:heytim@timimbo.com">heytim@timimbo.com</a></span>
 </div></footer>
 </body>
 </html>

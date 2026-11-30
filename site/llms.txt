@@ -1,13 +1,18 @@
-# Tim Imbordino, Creative Director (TIMIMBO LLC)
+# Tim Imbordino: AI product architect, designer, photographer, videographer and design consultant (TIMIMBO LLC)
 
 > Tim Imbordino is a creative leader with 18+ years in CPG brand storytelling. He designs, builds and launches products himself, using AI (Claude Code) as his engineering partner, and leads brand creative: campaign creative direction, Amazon creative, design systems, graphic design, product photography and video.
 
+Based in: Chicago, Illinois. Works across Chicagoland and Wisconsin, and remotely with clients worldwide.
 Contact: heytim@timimbo.com
+LinkedIn: https://www.linkedin.com/in/timimbo
+Instagram (photography): https://www.instagram.com/tim.takes.pictures/ (@tim.takes.pictures)
 Main site: https://www.timimbo.com/
 Portfolio: https://design.timimbo.com/
 
 ## What Tim offers
 
+- AI product architecture: shaping apps and creative tools around AI, from spec to shipped product
+- Design consulting for brands and product teams
 - Creative direction and art direction for CPG and wellness brands
 - Product design with AI: apps and creative tools designed by Tim and built with Claude Code from his specs
 - Amazon creative: banners, listing images, A+ content and the design systems behind them
