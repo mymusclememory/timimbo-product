@@ -243,6 +243,11 @@ NOW 31,000 Tests campaign (site/now-31000/):
   gtag snippet sits just before </head> on every page, and in the head
   templates of bf_page.py, design_page.py and pv_page.py (braces doubled
   there, they are f-strings). Any new page needs it too.
+- Google Tag Manager container GTM-TH9LW2V9 (Tim, Dec 2026): one
+  `<script async src=".../gtm.js?id=GTM-TH9LW2V9">` line right after the
+  gtag.js loader on every page and in the three generators. It reuses the
+  consent defaults and dataLayer above. If the container also holds a GA4
+  tag for G-W7M3JPSCNG, page views count twice: remove one of the two.
 - Cookie notice (Nov 2026): Google Consent Mode v2. The inline head
   script defaults analytics to denied in the EEA, UK and Switzerland and
   granted elsewhere, then applies a stored answer (localStorage
