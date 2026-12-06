@@ -66,6 +66,8 @@ def chapter(c, n):
     rest = [i for i in items if i is not lead]
     people = f'<p class="pv-people">{E(c["people"])}</p>' if c.get('people') else ''
     link = f'<a class="pv-src" href="{c["url"]}" target="_blank" rel="noopener">View on timimbo.com ↗</a>' if c['key'] != 'more' else ''
+    if k == 'solutions':
+        link = '<a class="pv-src" href="../now-solutions/">See the full NOW Solutions story →</a>'
     return f'''<section class="pv-ch" id="{k}" data-brand="{E(c['title'])}" aria-labelledby="{k}-h">
 <div class="wrap pv-ch-in">
 <header class="pv-ch-head">
@@ -223,7 +225,8 @@ page = f'''<!doctype html>
 </body>
 </html>
 '''
-out = os.path.join(ROOT, '..', 'site', 'photo-video', 'index.html')
-os.makedirs(os.path.dirname(out), exist_ok=True)
-open(out, 'w').write(page)
-print('wrote', out, total, 'images', len(VIDEOS)+len(PRODUCT_VIDEOS), 'videos')
+if __name__ == '__main__':  # capture/nows_page.py imports the data above without rewriting this page
+    out = os.path.join(ROOT, '..', 'site', 'photo-video', 'index.html')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, 'w').write(page)
+    print('wrote', out, total, 'images', len(VIDEOS)+len(PRODUCT_VIDEOS), 'videos')
