@@ -50,9 +50,12 @@ Pages:
   year, team or results on the page. Section 03 Brand identity: logo SVGs
   rebuilt from the deck's vector paths (primary blue #104993 is the
   logo's exact fill; the white version matches the carousel), other
-  colors sampled from the artwork and labeled as sampled, type shown as
-  deck crops because the deck names no typefaces (visible
-  [PLACEHOLDER]s). The phone mockup is the deck's own phone image with
+  colors sampled from the artwork and labeled as sampled. The deck names
+  no typefaces; they were identified by matching the artwork against
+  Google Fonts (Dec 2026): Montserrat (ExtraBold and Bold Italic
+  headlines, Medium Italic body, ExtraBold caps) and Merriweather Light
+  Italic (testimonial quotes). Both load on this page only and are used
+  only in the type cards, next to the deck crops. The phone mockup is the deck's own phone image with
   its carousel cover placed where the deck put it, in
   site/assets/case-studies/aib/. Deck imagery has square corners.
   Testimonial cards are labeled concepts. The partner logo slide is left

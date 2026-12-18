@@ -1,6 +1,7 @@
 # Builds site/design/aib/index.html: American Institute of Balance case study (Tim, Dec 2026).
 # Source: Tim's deck "AIB Strategy.pdf" (10 slides, July 2023 file date). Every fact on the page comes
-# from it; what the deck does not say (the typeface names) shows as a visible [PLACEHOLDER].
+# from it. The deck names no typefaces: Montserrat and Merriweather were identified by matching the
+# artwork against the Google Fonts (Dec 2026) and are loaded on this page only, inside the type cards.
 # Role per Tim (Dec 2026): Creative Strategy, Creative Direction.
 # Light theme in site/design/aib/aib.css, parallax and progress in aib.js (own ?v, AV below).
 # Images in site/images/aib/ (WebP, -800 variants), sizes in capture/aib-dims.json.
@@ -10,7 +11,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIMS = json.load(open(os.path.join(ROOT, 'aib-dims.json')))
 E = html.escape
 V = '20261130a'    # shared styles.css / pv.js / consent.js
-AV = '20261218b'   # aib.css / aib.js
+AV = '20261218c'   # aib.css / aib.js
 IMG = '../../images/aib/'
 ASSET = '../../assets/case-studies/aib/'
 
@@ -62,13 +63,22 @@ PALETTE = [  # (role, hex, rgb, source)
 ]
 swatches = ''.join(f'<li><span class="aib-sw" style="background:{h}"></span><b>{E(n)}</b><code>{h}</code><small>RGB {r}</small><small class="aib-src">{E(src)}</small></li>' for n, h, r, src in PALETTE)
 
-TYPE = [  # (image, use, alt, frame color taken from the image's own edge, padded)
- ('aib-brand-type-headline', 'Campaign headlines and subheads', 'Type specimen: Building Balance in a bold italic geometric sans in white, over Audiovestibular Symptoms Related to Migraine in orange italic, on AIB blue', '#104893', True),
- ('aib-brand-type-body', 'Body copy and facts, with key words in cyan', 'Type specimen: a carousel fact set in a medium italic sans in AIB blue, with the words vestibular migraine highlighted in cyan', '#FFFFFF', True),
- ('aib-brand-type-caps', 'Poster headlines in caps', 'Type specimen: EMPOWERING STABILITY in heavy blue capitals over a short line of body copy, on a pale photo wash', '#D8E1EC', False),
- ('aib-brand-type-quote', 'Testimonial quotes', 'Type specimen: a patient testimonial set in a light italic serif in white, on blue', '#2A5592', False),
+TYPE = [  # (image, use, typeface, alt, frame color taken from the image's own edge, padded)
+ ('aib-brand-type-headline', 'Campaign headlines and subheads', 'Montserrat ExtraBold Italic and Bold Italic', 'Type specimen: Building Balance in a bold italic geometric sans in white, over Audiovestibular Symptoms Related to Migraine in orange italic, on AIB blue', '#104893', True),
+ ('aib-brand-type-body', 'Body copy and facts, with key words in cyan', 'Montserrat Medium Italic', 'Type specimen: a carousel fact set in a medium italic sans in AIB blue, with the words vestibular migraine highlighted in cyan', '#FFFFFF', True),
+ ('aib-brand-type-caps', 'Poster headlines in caps', 'Montserrat ExtraBold, body in Montserrat Medium', 'Type specimen: EMPOWERING STABILITY in heavy blue capitals over a short line of body copy, on a pale photo wash', '#D8E1EC', False),
+ ('aib-brand-type-quote', 'Testimonial quotes', 'Merriweather Light Italic', 'Type specimen: a patient testimonial set in a light italic serif in white, on blue', '#2A5592', False),
 ]
-specimens = ''.join(f'<figure class="aib-spec{" aib-pad" if pad else ""}" style="--sbg:{bg}">{tile(n, a, "(max-width:760px) 92vw, 46vw")}<figcaption><b>{E(u)}</b><span>Typeface: {ph("name, not given in the deck")}</span></figcaption></figure>' for n, u, a, bg, pad in TYPE)
+specimens = ''.join(f'<figure class="aib-spec{" aib-pad" if pad else ""}" style="--sbg:{bg}">{tile(n, a, "(max-width:760px) 92vw, 46vw")}<figcaption><b>{E(u)}</b><span>{E(t)}</span></figcaption></figure>' for n, u, t, a, bg, pad in TYPE)
+faces = (
+ '<div class="aib-faces">'
+ '<div class="aib-face aib-face-m"><span class="aib-aa" aria-hidden="true">Aa</span><div><b>Montserrat</b>'
+ '<p class="aib-face-s1">Building Balance</p><p class="aib-face-s2">Audiovestibular symptoms related to migraine</p>'
+ '<small>Geometric sans. ExtraBold and Bold Italic for headlines, Medium Italic for body copy, ExtraBold caps on posters.</small></div></div>'
+ '<div class="aib-face aib-face-s"><span class="aib-aa" aria-hidden="true">Aa</span><div><b>Merriweather</b>'
+ '<p class="aib-face-s3">Finding the American Institute of Balance was a turning point.</p>'
+ '<small>Serif. Light Italic for testimonial quotes.</small></div></div>'
+ '</div>')
 
 ELEMENTS = [  # (image, caption, alt)
  ('aib-brand-waves', 'Wave line pattern', 'Design element: rows of thin gray wave lines on white, the pattern behind the carousel copy'),
@@ -115,6 +125,7 @@ page = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@1,300&family=Montserrat:ital,wght@0,800;1,500;1,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../styles.css?v={V}">
 <link rel="stylesheet" href="aib.css?v={AV}">
 <script src="../../motion.js?v={V}" defer></script>
@@ -213,8 +224,9 @@ page = f'''<!doctype html>
 <ul class="aib-pal">{swatches}</ul>
 <p class="aib-cap">The deck lists no color values. The blue is the logo's own vector fill; the others are sampled from the campaign artwork.</p>
 <h3 class="aib-h3">Typography</h3>
+{faces}
 <div class="aib-specs">{specimens}</div>
-<p class="aib-cap">Specimens are shown as they appear in the artwork, because the deck does not name its typefaces.</p>
+<p class="aib-cap">Two families carry the campaigns. The crops above show each one as it appears in the artwork.</p>
 <h3 class="aib-h3">Design elements</h3>
 <div class="aib-els">{elements}</div>
 </div>
