@@ -1,6 +1,7 @@
 # Builds site/design/aib/index.html: American Institute of Balance case study (Tim, Dec 2026).
 # Source: Tim's deck "AIB Strategy.pdf" (10 slides, July 2023 file date). Every fact on the page comes
-# from it; what the deck does not say (role, year, team, results) shows as a visible [PLACEHOLDER].
+# from it; what the deck does not say (the typeface names) shows as a visible [PLACEHOLDER].
+# Role per Tim (Dec 2026): Creative Strategy, Creative Direction.
 # Light theme in site/design/aib/aib.css, parallax and progress in aib.js (own ?v, AV below).
 # Images in site/images/aib/ (WebP, -800 variants), sizes in capture/aib-dims.json.
 # Run: python3 capture/aib_page.py
@@ -9,8 +10,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIMS = json.load(open(os.path.join(ROOT, 'aib-dims.json')))
 E = html.escape
 V = '20261130a'    # shared styles.css / pv.js / consent.js
-AV = '20261218a'   # aib.css / aib.js
+AV = '20261218b'   # aib.css / aib.js
 IMG = '../../images/aib/'
+ASSET = '../../assets/case-studies/aib/'
 
 def ph(text):
     return f'<span class="aib-ph">[PLACEHOLDER: {E(text)}]</span>'
@@ -31,7 +33,7 @@ def tile(name, alt, sizes, cls='pv-it'):
 A = {
  'practitioners': 'Building Balance poster: a grid of smiling healthcare practitioners around a blue circle with the AIB logo and the Building Balance headline',
  'patients': 'Building Balance poster: a grid of smiling older adults around a blue circle reading Building Balance, Transforming Lives with Balanced Solutions',
- 'phone': 'A LinkedIn page for the American Institute of Balance on a phone, with the Building Balance carousel as its latest post',
+ 'phone': 'The American Institute of Balance LinkedIn page on a phone, with the Building Balance carousel cover as its latest post',
  'cover': 'Carousel cover: Building Balance, Audiovestibular Symptoms Related to Migraine, 5 Facts, in white and orange on AIB blue',
  '1': 'Carousel fact 1: migraine is a common neurological disorder that can cause dizziness, vertigo and hearing problems',
  '2': 'Carousel fact 2: the term vestibular migraine is now widely accepted to describe migraine related dizziness and vertigo',
@@ -46,9 +48,36 @@ A = {
  'reel': 'An Instagram reel on a phone: an older man with glasses mid conversation, captioned Magic Thing',
 }
 
-SECTIONS = [('challenge', 'Challenge'), ('strategy', 'Strategy'), ('building-balance', 'Building Balance'),
+SECTIONS = [('challenge', 'Challenge'), ('strategy', 'Strategy'), ('brand', 'Brand'), ('building-balance', 'Building Balance'),
             ('empowering-stability', 'Empowering Stability'), ('rollout', 'Rollout'), ('credits', 'Credits')]
 chips = ''.join(f'<a href="#{k}">{E(t)}</a>' for k, t in SECTIONS)
+
+PALETTE = [  # (role, hex, rgb, source)
+ ('Primary blue', '#104993', '16, 73, 147', 'Exact value from the vector logo'),
+ ('Accent orange', '#FC814A', '252, 129, 74', 'Sampled from the carousel artwork'),
+ ('Accent cyan', '#01A7E1', '1, 167, 225', 'Sampled from the carousel artwork'),
+ ('Pattern navy', '#0B3E7E', '11, 62, 126', 'Sampled from the wave pattern on blue'),
+ ('Pattern gray', '#E5E8ED', '229, 232, 237', 'Sampled from the wave pattern on white'),
+ ('White', '#FFFFFF', '255, 255, 255', 'Sampled from the carousel artwork'),
+]
+swatches = ''.join(f'<li><span class="aib-sw" style="background:{h}"></span><b>{E(n)}</b><code>{h}</code><small>RGB {r}</small><small class="aib-src">{E(src)}</small></li>' for n, h, r, src in PALETTE)
+
+TYPE = [  # (image, use, alt, frame color taken from the image's own edge, padded)
+ ('aib-brand-type-headline', 'Campaign headlines and subheads', 'Type specimen: Building Balance in a bold italic geometric sans in white, over Audiovestibular Symptoms Related to Migraine in orange italic, on AIB blue', '#104893', True),
+ ('aib-brand-type-body', 'Body copy and facts, with key words in cyan', 'Type specimen: a carousel fact set in a medium italic sans in AIB blue, with the words vestibular migraine highlighted in cyan', '#FFFFFF', True),
+ ('aib-brand-type-caps', 'Poster headlines in caps', 'Type specimen: EMPOWERING STABILITY in heavy blue capitals over a short line of body copy, on a pale photo wash', '#D8E1EC', False),
+ ('aib-brand-type-quote', 'Testimonial quotes', 'Type specimen: a patient testimonial set in a light italic serif in white, on blue', '#2A5592', False),
+]
+specimens = ''.join(f'<figure class="aib-spec{" aib-pad" if pad else ""}" style="--sbg:{bg}">{tile(n, a, "(max-width:760px) 92vw, 46vw")}<figcaption><b>{E(u)}</b><span>Typeface: {ph("name, not given in the deck")}</span></figcaption></figure>' for n, u, a, bg, pad in TYPE)
+
+ELEMENTS = [  # (image, caption, alt)
+ ('aib-brand-waves', 'Wave line pattern', 'Design element: rows of thin gray wave lines on white, the pattern behind the carousel copy'),
+ ('aib-brand-rule', 'Fact slide layout: copy, number, rule and logo', 'Design element: the lower part of a blue carousel slide, with a fact in white and orange italic, a large italic number 1, a thin white rule and the reversed AIB logo'),
+ ('aib-brand-circle', 'Blue circle badge over a portrait grid', 'Design element: a solid blue circle holding the AIB logo and the Building Balance headline, set over a grid of smiling older adults'),
+ ('aib-brand-portraits', 'Photography: bright, smiling portraits', 'Photography style: two smiling healthcare practitioners in lab coats and scrubs, shot in bright clinical settings'),
+ ('aib-brand-duotone', 'Photography: soft blue wash', 'Photography style: a smiling older woman under a soft, pale blue wash'),
+]
+elements = ''.join(f'<figure class="aib-el">{tile(n, a, "(max-width:640px) 92vw, (max-width:1100px) 46vw, 340px")}<figcaption>{E(c)}</figcaption></figure>' for n, c, a in ELEMENTS)
 
 carousel = ''.join(tile('aib-carousel-' + k, A[k], '(max-width:640px) 46vw, (max-width:1100px) 30vw, 260px', 'pv-it aib-sq') for k in ['cover', '1', '2', '3', '4', '5'])
 
@@ -122,8 +151,7 @@ page = f'''<!doctype html>
 <p class="aib-pos">A brand strategy and two campaign platforms to show that a 31-year leader in balance care is, in its own words, kind of a big deal.</p>
 <dl class="aib-meta">
 <div><dt>Client</dt><dd>American Institute of Balance (AIB)</dd></div>
-<div><dt>My role</dt><dd>{ph('your role')}</dd></div>
-<div><dt>Year</dt><dd>{ph('year, the deck file is dated July 2023')}</dd></div>
+<div><dt>My role</dt><dd>Creative Strategy, Creative Direction</dd></div>
 <div><dt>Disciplines</dt><dd>Brand strategy, campaign concepts, social content</dd></div>
 </dl>
 </div>
@@ -165,8 +193,35 @@ page = f'''<!doctype html>
 </ol>
 </div></section>
 
+<section class="pv-ch aib-sec" id="brand" data-brand="Brand identity" aria-labelledby="brand-h"><div class="wrap">
+<p class="eb">03 · Brand identity</p>
+<div class="aib-two aib-intro">
+<h2 id="brand-h">One kit behind every piece.</h2>
+<div class="aib-copy">
+<p><strong>AIB blue leads. Orange and cyan point the way.</strong></p>
+<p>Both campaigns draw from the same small system: the AIB logo and its blue, two accent colors for emphasis, a quiet wave line pattern, and bright, human photography.</p>
+<p>Everything below is taken from the campaign artwork in the deck.</p>
+</div>
+</div>
+<div class="pv-gal aib-gal aib-brand">
+<h3 class="aib-h3">Logo</h3>
+<div class="aib-logos">
+<figure><div class="aib-lg aib-lg-w"><img src="{IMG}aib-logo-primary.svg" width="422" height="177" alt="American Institute of Balance primary logo in AIB blue on white: a bold B with a running figure, beside the stacked name" loading="lazy"></div><figcaption>Primary, AIB blue on white</figcaption></figure>
+<figure><div class="aib-lg aib-lg-b"><img src="{IMG}aib-logo-reversed.svg" width="422" height="177" alt="American Institute of Balance logo reversed out in white on AIB blue" loading="lazy"></div><figcaption>Reversed, white on AIB blue, as on the carousel and posters</figcaption></figure>
+</div>
+<h3 class="aib-h3">Color</h3>
+<ul class="aib-pal">{swatches}</ul>
+<p class="aib-cap">The deck lists no color values. The blue is the logo's own vector fill; the others are sampled from the campaign artwork.</p>
+<h3 class="aib-h3">Typography</h3>
+<div class="aib-specs">{specimens}</div>
+<p class="aib-cap">Specimens are shown as they appear in the artwork, because the deck does not name its typefaces.</p>
+<h3 class="aib-h3">Design elements</h3>
+<div class="aib-els">{elements}</div>
+</div>
+</div></section>
+
 <section class="pv-ch aib-sec" id="building-balance" data-brand="Building Balance" aria-labelledby="bb-h"><div class="wrap">
-<p class="eb">03 · Campaign platform one</p>
+<p class="eb">04 · Campaign platform one</p>
 <div class="aib-two aib-intro">
 <h2 id="bb-h">Building Balance</h2>
 <div class="aib-copy">
@@ -182,7 +237,7 @@ page = f'''<!doctype html>
 </div>
 <p class="aib-cap">Two key visuals, one for the professionals AIB trains and one for the patients they treat.</p>
 <div class="aib-social">
-<div class="aib-phone">{tile('aib-linkedin-phone', A['phone'], '(max-width:640px) 70vw, 300px')}</div>
+<div class="aib-phone"><button type="button" class="pv-it" data-full="{ASSET}aib-phone-mockup.webp" data-alt="{E(A['phone'])}" aria-label="Open image: {E(A['phone'])}"><img src="{ASSET}aib-phone-mockup-634.webp" srcset="{ASSET}aib-phone-mockup-634.webp 634w, {ASSET}aib-phone-mockup.webp 1268w" sizes="(max-width:760px) 260px, 300px" width="634" height="1000" alt="{E(A['phone'])}" loading="lazy" decoding="async"></button></div>
 <div class="aib-car">{carousel}</div>
 </div>
 <p class="aib-cap">A 5 Facts LinkedIn carousel on audiovestibular symptoms related to migraine. The post caption drives to the full study.</p>
@@ -193,7 +248,7 @@ page = f'''<!doctype html>
 <figcaption class="wrap">Empowering Stability: growth and progress that happen consistently, for a business or a patient.</figcaption></figure>
 
 <section class="pv-ch aib-sec" id="empowering-stability" data-brand="Empowering Stability" aria-labelledby="es-h"><div class="wrap">
-<p class="eb">04 · Campaign platform two</p>
+<p class="eb">05 · Campaign platform two</p>
 <div class="aib-two aib-intro">
 <h2 id="es-h">Empowering Stability</h2>
 <div class="aib-copy">
@@ -220,7 +275,7 @@ page = f'''<!doctype html>
 </div></section>
 
 <section class="pv-ch aib-sec aib-alt" id="rollout" aria-labelledby="rollout-h"><div class="wrap">
-<p class="eb">05 · Rollout and results</p>
+<p class="eb">06 · Rollout</p>
 <h2 id="rollout-h">Built to run across content, channels and partners.</h2>
 <div class="aib-plan">
 <div>
@@ -241,19 +296,13 @@ page = f'''<!doctype html>
 </ul>
 </div>
 </div>
-<div class="aib-status">
-<p><strong>Where it stands.</strong> The deck closed on "Today: ideas. Next step: execution."</p>
-<p>{ph('results or outcomes, if the campaign ran')}</p>
-</div>
 </div></section>
 
 <section class="pv-ch aib-sec" id="credits" aria-labelledby="credits-h"><div class="wrap">
-<p class="eb">06 · Credits</p>
+<p class="eb">07 · Credits</p>
 <h2 id="credits-h" class="vh">Credits</h2>
 <dl class="aib-credits">
-<div><dt>Client</dt><dd>American Institute of Balance</dd></div>
-<div><dt>My role</dt><dd>{ph('your role')}</dd></div>
-<div><dt>Team and partners</dt><dd>{ph('team or partners, if any')}</dd></div>
+<div><dt>My role</dt><dd>Creative Strategy and Creative Direction</dd></div>
 </dl>
 </div></section>
 
