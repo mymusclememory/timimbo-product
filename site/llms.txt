@@ -25,6 +25,7 @@ Portfolio: https://design.timimbo.com/
 - [Muscle Memory](https://design.timimbo.com/muscle-memory/): a strength training app, plus a gym platform that turns any facility's equipment into personalized workouts. Designed and shipped by Tim, built with Claude Code.
 - [BannerFactory](https://design.timimbo.com/bannerfactory/): one upload in, 16 standard display banner sizes out, each laid out by rule. Production went from a two-week turnaround to one business day.
 - [NOW Amazon Creative Guide](https://design.timimbo.com/now-creative-guide/): a design system for Amazon banners, listing images and A+ content, rebuilt as an interactive guide.
+- [American Institute of Balance](https://design.timimbo.com/design/aib/): brand strategy and two campaign platforms, Building Balance and Empowering Stability, to position a 31-year leader in vestibular rehabilitation and concussion management. A strategy pitch; results not shown.
 - [NOW 31,000 Tests campaign](https://design.timimbo.com/now-31000/): campaign creative direction for NOW's Quality Obsessed campaign, which performed above its 15% benchmark with a high click-through rate and conversion.
 
 ## Portfolio
