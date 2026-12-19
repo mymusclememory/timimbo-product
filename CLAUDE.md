@@ -59,7 +59,7 @@ Pages:
   its carousel cover placed where the deck put it, in
   site/assets/case-studies/aib/. Deck imagery has square corners.
   Testimonial cards are labeled concepts. The partner logo slide is left
-  out. A card on the Design page links to it.
+  out. Home case study card 05 and a card on the Design page link to it.
 - site/muscle-memory/index.html: Muscle Memory + America's Gym
 - site/bannerfactory/index.html: BannerFactory, a visual story (Tim, Nov
   2026): browser-framed hero screenshot, one-line problem / solution /
