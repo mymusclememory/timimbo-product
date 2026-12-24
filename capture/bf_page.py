@@ -142,7 +142,7 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BannerFactory case study | Tim Imbordino, Creative Director</title>
-<meta name="description" content="BannerFactory: one upload in, 16 standard display banner sizes out, each laid out by rule. Designed by Tim Imbordino and built by Claude Code from his specs.">
+<meta name="description" content="BannerFactory: one upload in, 16 standard display banner sizes out, each laid out by rule. Designed by Tim Imbordino, built by Claude Code.">
 <meta name="theme-color" content="#0D1015">
 <link rel="canonical" href="https://design.timimbo.com/bannerfactory/">
 <meta property="og:type" content="article">

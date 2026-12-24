@@ -75,7 +75,7 @@ n_img = len(ALTS)
 roles_html = '\n'.join(f'<li><h3>{E(t)}</h3><p>{E(d)}</p></li>' for t, d in ROLES)
 role_chips = ''.join(f'<li>{E(t)}</li>' for t, _ in ROLES)
 desc = ('NOW Solutions photography and video by Tim Imbordino: creative direction, product and texture photography, '
-        'videography, editing and storytelling for personal care and essential oils.')
+        'videography and editing for essential oils.')
 lead_w, lead_h = pv.DIMS['solutions-04']
 
 page = f'''<!doctype html>
@@ -83,7 +83,7 @@ page = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NOW Solutions Photography + Video | Tim Imbordino, Creative Director</title>
+<title>NOW Solutions Photography + Video | Tim Imbordino</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0D1015">
 <link rel="canonical" href="https://design.timimbo.com/now-solutions/">

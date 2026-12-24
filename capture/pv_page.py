@@ -95,7 +95,7 @@ def video_cards(items):
         src = WIX_MP4 if vid.startswith('wix') else f'https://www.youtube-nocookie.com/embed/{vid}?autoplay=1&rel=0&playsinline=1'
         typ = 'mp4' if vid.startswith('wix') else 'yt'
         cards.append(f'''<button type="button" class="pv-vid {o}" data-video="{src}" data-type="{typ}" data-alt="{E(brand + ': ' + title)}" aria-label="Play video: {E(brand + ', ' + title)}">
-<span class="pv-poster"><img src="../images/pv/video-{vid}.jpg" width="{w}" height="{h}" alt="" loading="lazy" decoding="async"><span class="pv-play" aria-hidden="true"></span>{f'<span class="pv-dur">{dur}</span>' if dur else ''}</span>
+<span class="pv-poster"><img src="../images/pv/video-{vid}.jpg" width="{w}" height="{h}" alt="{E('Poster frame from the ' + brand + ' video, ' + title)}" loading="lazy" decoding="async"><span class="pv-play" aria-hidden="true"></span>{f'<span class="pv-dur">{dur}</span>' if dur else ''}</span>
 <span class="pv-vt"><b>{E(brand)}</b> {E(title)}{f'<span class="pv-note">{E(note[0])}</span>' if note else ''}</span>
 </button>''')
     return cards
@@ -137,8 +137,8 @@ page = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Product Photography + Video | Tim Imbordino, Creative Director</title>
-<meta name="description" content="Product, lifestyle and campaign photography and video for CPG and wellness brands by Tim Imbordino: NOW, NOW Solutions, True Citrus, Nuzest, N2 Water and more.">
+<title>Product Photography + Video | Tim Imbordino</title>
+<meta name="description" content="Product, lifestyle and campaign photography and video for CPG and wellness brands: NOW, NOW Solutions, True Citrus, Nuzest, N2 Water and more.">
 <meta name="theme-color" content="#0D1015">
 <link rel="canonical" href="https://design.timimbo.com/photo-video/">
 <meta property="og:type" content="website">

@@ -55,7 +55,7 @@ def project(p, n):
     if p.get('video'):
         v, brand, title = p['video']
         vid = f'''<button type="button" class="pv-vid h ds-vid" data-video="https://www.youtube-nocookie.com/embed/{v}?autoplay=1&amp;rel=0&amp;playsinline=1" data-type="yt" data-alt="{E(brand + ': ' + title)}" aria-label="Play video: {E(brand + ', ' + title)}">
-<span class="pv-poster"><img src="../images/design/video-{v}.jpg" width="{960 if v == 'E7w91FyGqnc' else 640}" height="{540 if v == 'E7w91FyGqnc' else 360}" alt="" loading="lazy" decoding="async"><span class="pv-play" aria-hidden="true"></span></span>
+<span class="pv-poster"><img src="../images/design/video-{v}.jpg" width="{960 if v == 'E7w91FyGqnc' else 640}" height="{540 if v == 'E7w91FyGqnc' else 360}" alt="{E('Poster frame from the ' + brand + ' video, ' + title)}" loading="lazy" decoding="async"><span class="pv-play" aria-hidden="true"></span></span>
 <span class="pv-vt"><b>Video</b> {E(title)}</span>
 </button>'''
     count = f'{len(p["alts"])} board{"s" if len(p["alts"]) > 1 else ""}' + (' · 1 video' if vid else '')
