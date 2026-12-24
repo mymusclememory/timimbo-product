@@ -91,8 +91,8 @@ elements = ''.join(f'<figure class="aib-el">{tile(n, a, "(max-width:640px) 92vw,
 
 carousel = ''.join(tile('aib-carousel-' + k, A[k], '(max-width:640px) 46vw, (max-width:1100px) 30vw, 260px', 'pv-it aib-sq') for k in ['cover', '1', '2', '3', '4', '5'])
 
-desc = ('American Institute of Balance case study by Tim Imbordino: brand strategy and two campaign platforms, '
-        'Building Balance and Empowering Stability, to position a 31-year leader in balance care.')
+desc = ('Brand strategy and two campaign platforms, Building Balance and Empowering Stability, '
+        'to position a 31-year leader in balance care. By Tim Imbordino.')
 og_alt = 'A grid of smiling healthcare practitioners for the AIB Building Balance campaign'
 
 page = f'''<!doctype html>
@@ -100,7 +100,7 @@ page = f'''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>American Institute of Balance Case Study | Tim Imbordino, Creative Director</title>
+<title>American Institute of Balance Case Study | Tim Imbordino</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#0D1015">
 <link rel="canonical" href="https://design.timimbo.com/design/aib/">

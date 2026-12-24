@@ -293,6 +293,23 @@ NOW 31,000 Tests campaign (site/now-31000/):
   Creative Director, TIMIMBO LLC, knowsAbout) and WebSite; each other page
   is a CreativeWork or CollectionPage pointing at that Person. Generated
   pages hold these in their generator's head template (braces doubled).
+- Limits (Dec 2026, SEO + GEO pass): titles at most 60 characters and
+  meta descriptions at most 155, on every page and in every generator.
+  Titles read "<Page> | Tim Imbordino" when the longer form does not fit.
+- One entity across both domains: the Person is @id
+  https://design.timimbo.com/#tim on both sites, with the same sameAs list
+  (www.timimbo.com, design.timimbo.com, LinkedIn, Instagram). TIMIMBO LLC is
+  the Organization https://www.timimbo.com/#org. This site's
+  ProfessionalService is #services (design, AI, creative direction);
+  timimbo.com's is https://www.timimbo.com/#studio (photo and video).
+- The home page ends in a visible FAQ (#faq) with a matching FAQPage in the
+  JSON-LD. Edit both together; every answer must stay true to the facts
+  below. A TODO comment there lists the answers Tim still owes (pricing,
+  turnaround, process, the year TIMIMBO LLC started).
+- Video posters carry alt text ("Poster frame from the ... video"), set in
+  the generators. Empty alt is kept only for decorative layers (banner
+  illustration parts, the NOW logo layers inside a labeled role="img",
+  the viewer's peek image).
 - site/robots.txt welcomes search engines and AI crawlers and names the
   sitemap; site/sitemap.xml lists every page (update lastmod and add any
   new page); site/llms.txt is a plain summary for AI assistants. Keep all
@@ -304,6 +321,19 @@ NOW 31,000 Tests campaign (site/now-31000/):
   works remotely worldwide. Every footer links LinkedIn and Instagram
   (rel="me"). Home roles line, in Tim's words: AI product architect,
   designer, photographer, videographer and design consultant.
+
+## timimbo.com (Wix), changed through the Wix APIs (Dec 2026)
+
+- /coming-soon-01 has a 301 to https://design.timimbo.com/ (Wix URL
+  Redirect Manager).
+- Custom code "design.timimbo.com fork bar" (Settings, Custom Code): a dark
+  bar with a "design.timimbo.com" button, shown on the home page only (Tim,
+  Dec 2026). A small script shows it when the path is "/".
+- robots.txt is custom: the AI crawlers are named in the first group, the
+  rest is Wix's default. llms.txt is custom (Wix's automatic one called him
+  "Tim Imbo"). Page titles and descriptions were rewritten to the limits
+  above; the home page carries the Person, Organization and
+  ProfessionalService JSON-LD. Business address in Wix: Palatine, IL 60074.
 
 ## Performance and touch targets
 

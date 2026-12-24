@@ -9,6 +9,18 @@ Instagram (photography): https://www.instagram.com/tim.takes.pictures/ (@tim.tak
 Main site: https://www.timimbo.com/
 Portfolio: https://design.timimbo.com/
 
+## Two sites, one person
+
+- https://www.timimbo.com/ is Tim's photography and video studio site: product photography, video and creative direction for CPG brands.
+- https://design.timimbo.com/ is his product design, AI and creative direction portfolio: case studies, design systems, graphic design, and the full photo and video archive.
+- Both belong to Tim Imbordino and TIMIMBO LLC.
+
+## Who Tim works with
+
+- CPG and wellness brands (work shown includes NOW, NOW Solutions, True Citrus, Nuzest, N2 Water and Optimum Nutrition)
+- B2B brands that need identity and marketing design (JSSI, Parsons)
+- Product teams and founders who want design and AI built together
+
 ## What Tim offers
 
 - AI product architecture: shaping apps and creative tools around AI, from spec to shipped product
@@ -33,3 +45,7 @@ Portfolio: https://design.timimbo.com/
 - [Graphic design](https://design.timimbo.com/design/): work for JSSI, Parsons, NOW Wellness Experts, Optimum Nutrition (Digital Art Director / Design Lead) and studio projects.
 - [Photography + Video](https://design.timimbo.com/photo-video/): product, lifestyle and campaign photography and video for NOW, NOW Solutions, True Citrus, Nuzest, N2 Water and more.
 - [NOW Solutions photography + video](https://design.timimbo.com/now-solutions/): personal care and essential oils. Tim's role: creative direction, photography, videography, editing and storytelling. 10 photographs and 3 films.
+
+## Questions
+
+- [FAQ](https://design.timimbo.com/#faq): who Tim is, services, clients, how he uses AI, location and how to start a project.
